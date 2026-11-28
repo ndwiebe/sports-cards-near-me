@@ -1,0 +1,234 @@
+---
+import Base from '../../layouts/Base.astro';
+import Byline from '../../components/Byline.astro';
+import storesJson from '../../data/stores.json';
+import showsJson from '../../data/shows.json';
+import type { Store } from '../../lib/types';
+import type { ShowRecord } from '../../lib/shows';
+import { showsThisWeekend } from '../../lib/shows';
+import { SHOW_FORM_URL } from '../../lib/forms';
+import { absoluteUrl, breadcrumbListLd, faqPageLd, ldJson } from '../../lib/seo';
+import type { FaqItem } from '../../lib/seo';
+
+const stores = storesJson as Store[];
+const shows = showsJson as ShowRecord[];
+
+// Build-time numbers: the site rebuilds daily, so the weekend count and the
+// shop total are computed here rather than typed into the copy.
+const weekendCount = showsThisWeekend(shows, new Date()).length;
+const shopCount = stores.length;
+
+const weekendPhrase =
+  weekendCount === 0
+    ? 'It currently lists no tracked shows on this exact weekend.'
+    : weekendCount === 1
+      ? 'It currently lists 1 show running this weekend across Canada.'
+      : `It currently lists ${weekendCount} shows running this weekend across Canada.`;
+
+const title = "Card Shows This Weekend in Canada: How to Find One (and Check It's Still On)";
+const description =
+  'How to find sports card shows happening this weekend anywhere in Canada, what the names mean, and the one check to run before you drive.';
+const pagePath = '/guides/card-shows-this-weekend-canada/';
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Where can I find card shows this weekend in Canada?',
+    answer: `Our this weekend page lists every tracked show for the current weekend and rebuilds daily. ${weekendPhrase.replace('It currently lists', 'Right now it lists')}`,
+    link: { href: '/shows/this-weekend/', label: 'See this weekend' },
+  },
+  {
+    question: 'Are card show dates always accurate?',
+    answer:
+      'Not always. Dates, hours and venues can change, so confirm with the organizer before you travel, especially on the day itself.',
+  },
+  {
+    question: 'What is the difference between a card show and a card expo?',
+    answer:
+      'In practice, not much. Both are events with dealer tables for buying, selling and trading cards. "Expo," "market" and "con" are just names organizers choose.',
+  },
+  {
+    question: 'How do I find card shows in my province?',
+    answer:
+      'Use the provincial calendars: Alberta, British Columbia, New Brunswick, Nova Scotia, Ontario, Quebec and Saskatchewan. Each lists upcoming shows by month.',
+    link: { href: '/shows/', label: 'Browse the card show calendar' },
+  },
+  {
+    question: 'Do I need cash at a card show?',
+    answer:
+      "Bring some. Many dealers prefer cash or only take it, and an ATM at the venue isn't guaranteed.",
+  },
+  {
+    question: 'How can I add a card show to the calendar?',
+    answer: 'Use the "Add a show" form. It\'s free and reviewed by a person.',
+    link: { href: SHOW_FORM_URL, label: 'Add a show' },
+  },
+];
+
+const breadcrumbLd = breadcrumbListLd([
+  { name: 'Home', url: absoluteUrl(Astro.site, '/') },
+  { name: 'Guides', url: absoluteUrl(Astro.site, '/guides/') },
+  { name: title, url: absoluteUrl(Astro.site, pagePath) },
+]);
+const articleLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: '2026-11-28',
+  dateModified: '2026-11-28',
+  author: {
+    '@type': 'Person',
+    name: 'Nathan Wiebe',
+    jobTitle: 'Chartered Professional Accountant',
+    url: new URL('/about/', Astro.site).href,
+  },
+  publisher: { '@type': 'Organization', name: 'Sports Cards Near Me' },
+};
+const faqLd = faqPageLd(faqs);
+---
+<Base title={`${title} | Sports Cards Near Me`} description={description}>
+  <script type="application/ld+json" set:html={ldJson(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={ldJson(articleLd)} />
+  <script type="application/ld+json" set:html={ldJson(faqLd)} />
+
+  <nav class="mt-6 text-sm text-muted">
+    <a href="/guides/" class="hover:text-paper">Guides</a> / {title}
+  </nav>
+  <h1 class="mt-3 text-5xl md:text-7xl">{title}</h1>
+  <div class="refractor-rule mt-4 w-28"></div>
+  <Byline published="2026-11-28" />
+  <p class="mt-4 max-w-prose text-paper/85" data-answer-capsule>
+    The fastest way to find a card show this weekend is a calendar that rebuilds every day, not a Facebook search.
+    Ours is at <a href="/shows/this-weekend/" class="text-prizm">/shows/this-weekend/</a>. {weekendPhrase}
+    {weekendCount === 0 && (
+      <>
+        {' '}See the full <a href="/shows/" class="text-prizm">card show calendar</a> for what's coming up next.
+      </>
+    )}
+    {' '}Then confirm the date, hours and venue with the organizer before you go. Plans change, and show pages say so too.
+  </p>
+
+  <div class="mt-10 max-w-prose space-y-6 text-paper/90">
+    <h2 class="text-3xl">How Do I Find Card Shows Happening This Weekend Near Me?</h2>
+    <p>
+      Start with a national weekend list, then narrow by province. Our{' '}
+      <a href="/shows/this-weekend/" class="text-prizm">this weekend page</a> shows every show tracked for the
+      current Friday to Sunday, and it rebuilds daily, so it never shows last week.
+    </p>
+    <p>
+      If you already know your province, skip to the calendar for it. We have separate show calendars for{' '}
+      <a href="/shows/alberta/" class="text-prizm">Alberta</a>,{' '}
+      <a href="/shows/british-columbia/" class="text-prizm">British Columbia</a>,{' '}
+      <a href="/shows/new-brunswick/" class="text-prizm">New Brunswick</a>,{' '}
+      <a href="/shows/nova-scotia/" class="text-prizm">Nova Scotia</a>,{' '}
+      <a href="/shows/ontario/" class="text-prizm">Ontario</a>,{' '}
+      <a href="/shows/quebec/" class="text-prizm">Quebec</a> and{' '}
+      <a href="/shows/saskatchewan/" class="text-prizm">Saskatchewan</a>. The full list is on the{' '}
+      <a href="/shows/" class="text-prizm">card show calendar</a>.
+    </p>
+    <p>
+      Say you live in a small town and nothing shows up. Check the nearest city, and check the next weekend too. A
+      lot of shows run monthly or seasonally, so one empty weekend doesn't mean nothing is near you.
+    </p>
+
+    <h2 class="text-3xl">What Counts as a Card Show? (Expo, Market, Con, Show)</h2>
+    <p>
+      Organizers use a lot of different words for the same basic thing: a room of dealer tables selling and trading
+      cards. Event names include "show," "expo," "market" and "con."
+    </p>
+    <p>
+      That matters for your search. If you only type "card show," you can miss events that call themselves an expo
+      or a collectors market. Search the other words too, and in Quebec try "exposition" or "salon" alongside the
+      English terms.
+    </p>
+    <p>
+      If you've never been to one, read{' '}
+      <a href="/guides/your-first-card-show/" class="text-prizm">Your First Card Show: What to Expect</a> first. It
+      covers what to bring, cash versus card, and how to handle cards at a table.
+    </p>
+
+    <h2 class="text-3xl">How Do I Know a Show Is Still On Before I Drive There?</h2>
+    <p>
+      Check the organizer's own page on the day. Every show page on our site links the organizer's website where
+      one exists, and every page carries this note: "Plans can change. Confirm the date, hours and venue with the
+      organizer before travelling, especially on the day of the show."
+    </p>
+    <p>This takes two minutes.</p>
+    <ol role="list" class="list-decimal space-y-2 pl-5">
+      <li>Open the show page and note the venue and hours we have listed.</li>
+      <li>Click through to the organizer's website or event page.</li>
+      <li>Compare the date and hours. If they disagree, trust the organizer.</li>
+      <li>Look for a recent post, not a months-old one. Weather and venue issues show up there first.</li>
+    </ol>
+    <p>
+      Winter weather is the obvious wildcard. If a hall closes, the organizer's page is the first place you'd expect
+      to hear about it.
+    </p>
+
+    <h2 class="text-3xl">Is There an Admission Fee, and How Do I Pay at a Show?</h2>
+    <p>
+      Admission varies by show, so check the organizer's page rather than assuming. Many shows charge a small fee at
+      the door.
+    </p>
+    <p>
+      Inside, bring cash. Plenty of dealers prefer it, and some only take cash. Some tables accept e-transfer or
+      tap, but ask before you commit to a card. Our{' '}
+      <a href="/guides/your-first-card-show/" class="text-prizm">first show guide</a> covers this in more detail.
+    </p>
+
+    <h2 class="text-3xl">Why Use a Show Instead of a Card Shop?</h2>
+    <p>
+      Shows put many dealers in one room, so you can compare prices on the same card across tables in ten minutes.
+      A shop gives you one inventory and a regular face.
+    </p>
+    <p>
+      For me the show is where I buy singles and lots, usually in the $100 to $1,000 range. I don't rip packs. I go
+      to the Edmonton Sports Card Expo every year, and it's still my favourite event. If you're looking for a shop
+      to visit between shows, the <a href="/" class="text-prizm">directory</a> lists {shopCount} shops across
+      Canada, and you can browse by province.
+    </p>
+
+    <h2 class="text-3xl">Can I Sell Cards at a Show?</h2>
+    <p>
+      Yes, many collectors do. Some people sell at a table, and some walk around and trade with dealers. If you're
+      bringing a collection to sell, sort it first and know your numbers. Our guide to{' '}
+      <a href="/guides/selling-your-collection/" class="text-prizm">selling a collection</a> walks through that, and
+      the <a href="/sell/" class="text-prizm">sell hub</a> lists shops that buy collections if you'd rather skip the
+      table. Regular selling for profit can turn into a business for tax purposes, which we cover in{' '}
+      <a href="/guides/are-you-running-a-card-business/" class="text-prizm">Are You Running a Card Business, or Just Collecting?</a>.
+    </p>
+
+    <h2 class="text-3xl">What If My Show Isn't Listed?</h2>
+    <p>
+      Add it. Our <a href={SHOW_FORM_URL} target="_blank" rel="noopener" class="text-prizm">submission form</a> is
+      free, and a person reviews every submission before it goes up. Organizers can add a show, and so can any
+      collector who spotted one we missed. The link is also at the top of the{' '}
+      <a href="/shows/" class="text-prizm">show calendar</a>.
+    </p>
+
+    <section class="mt-12">
+      <h2 class="text-2xl">Quick Answers</h2>
+      <dl class="mt-4 space-y-6">
+        {faqs.map((faq) => (
+          <div>
+            <dt class="font-semibold">{faq.question}</dt>
+            <dd class="mt-1 max-w-prose text-muted">
+              {faq.answer}
+              {faq.link !== undefined && (
+                <>
+                  {' '}
+                  <a href={faq.link.href} class="text-prizm">{faq.link.label}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6 text-sm text-muted">Directory data refreshed daily.</p>
+    </section>
+
+    <p class="text-sm text-muted">
+      This article is general information about finding events. Show details change, so always confirm with the organizer.
+    </p>
+  </div>
+</Base>

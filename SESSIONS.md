@@ -652,3 +652,7 @@ Claude (cloud session, branch `claude/vigilant-lovelace-cm6qvf`): workflows and 
 ### 2026-11-11 — owner corrections and optional event markup
 
 Codex isolated `scnm-event-markup` / `codex/event-markup-20261111`: owner-confirmed store corrections, conservative numeric admission prices, and production deployment serialization. See `.planning/2026-11-11-site-corrections.md`. Not merged or deployed.
+
+### 2026-11-28 — three new guides (weekend shows, two French)
+
+Claude Code in `scnm-guides-nov28` / `guides/weekend-shows-and-french-nov28` (pages lane): adds `/guides/card-shows-this-weekend-canada/` plus two French guides, `/guides/ou-vendre-cartes-de-hockey-montreal-quebec/` and `/guides/combien-valent-mes-cartes-de-hockey/`. `Base.astro` gains an optional `lang` prop (default `en`) so the French pages render `<html lang="fr-CA">`; no other page changes. All counts in the copy are computed at build time. Typecheck, 644 unit tests and a 1,593-page build pass; no horizontal overflow at 375px. French pages are a test: re-read Search Console around 2027-01-09 for French queries. Merge is Nathan-gated.
