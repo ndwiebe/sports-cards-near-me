@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import storesJson from '../../data/stores.json';
+import type { Store } from '../../lib/types';
+import { isBuyer, sellPageExistsForCity } from '../../lib/sell';
+import { absoluteUrl, breadcrumbListLd, faqPageLd, ldJson } from '../../lib/seo';
+import type { FaqItem } from '../../lib/seo';
+
+const stores = storesJson as Store[];
+
+// French plural: zero and one take the singular.
+const pl = (n: number, one: string, many: string): string => (n < 2 ? one : many);
+
+// Build-time numbers: the site rebuilds daily, so nothing here is typed in by hand.
+const qcBuyers = stores.filter((s) => s.province === 'QC' && isBuyer(s));
+const qcBuyerCount = qcBuyers.length;
+const qcBuyerCityCount = new Set(qcBuyers.map((s) => s.citySlug)).size;
+const mtlSellPage = sellPageExistsForCity(stores, 'montreal');
+
+const buyersPhrase = `${qcBuyerCount} ${pl(qcBuyerCount, 'boutique québécoise qui indique', 'boutiques québécoises qui indiquent')} acheter, dans ${qcBuyerCityCount} ${pl(qcBuyerCityCount, 'ville', 'villes')}`;
+
+const title = 'Combien valent mes cartes de hockey? Comment le savoir vraiment';
+const description =
+  'Comment estimer la valeur de vos cartes de hockey : état, cote, demande et ventes réelles, plus où faire évaluer votre collection au Québec.';
+const pagePath = '/guides/combien-valent-mes-cartes-de-hockey/';
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Combien valent mes cartes de hockey?',
+    answer:
+      "Ça dépend de l'état, de la cote, de la demande pour le joueur et des ventes comparables récentes. Seul un prix de vente réel, ou une évaluation en personne, donne un chiffre fiable.",
+  },
+  {
+    question: "Comment voir ce qu'une carte s'est vendue?",
+    answer:
+      'Cherchez les ventes conclues, pas les annonces actives. Sur eBay, les annonces terminées vendues couvrent les 90 derniers jours, et « Product research » dans Seller Hub couvre trois ans.',
+  },
+  {
+    question: 'Une carte classée vaut-elle plus qu\'une carte brute?',
+    answer:
+      "Ça peut, parce que la note enlève une part de devinette à l'acheteur. Mais classer coûte de l'argent et du temps, alors ça ne vaut la peine que pour les cartes qui dépassent un certain seuil de valeur.",
+  },
+  {
+    question: 'Une offre en ligne pour toute ma collection est-elle juste?',
+    answer:
+      "Voyez-la comme un point de départ. Sans voir les cartes, l'acheteur prévoit le pire cas, donc l'offre est souvent basse.",
+  },
+  {
+    question: 'Où faire évaluer mes cartes au Québec?',
+    answer: `Une boutique qui achète des collections. Le répertoire en liste actuellement ${qcBuyerCount}. Appelez avant de vous déplacer.`,
+    link: { href: '/sell/', label: 'Boutiques qui achètent, par ville' },
+  },
+];
+
+const breadcrumbLd = breadcrumbListLd([
+  { name: 'Home', url: absoluteUrl(Astro.site, '/') },
+  { name: 'Guides', url: absoluteUrl(Astro.site, '/guides/') },
+  { name: title, url: absoluteUrl(Astro.site, pagePath) },
+]);
+const articleLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'fr-CA',
+  datePublished: '2026-11-28',
+  dateModified: '2026-11-28',
+  author: {
+    '@type': 'Person',
+    name: 'Nathan Wiebe',
+    jobTitle: 'Chartered Professional Accountant',
+    url: new URL('/about/', Astro.site).href,
+  },
+  publisher: { '@type': 'Organization', name: 'Sports Cards Near Me' },
+};
+const faqLd = faqPageLd(faqs);
+---
+<Base title={`${title} | Sports Cards Near Me`} description={description} lang="fr-CA">
+  <script type="application/ld+json" set:html={ldJson(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={ldJson(articleLd)} />
+  <script type="application/ld+json" set:html={ldJson(faqLd)} />
+
+  <nav class="mt-6 text-sm text-muted">
+    <a href="/guides/" class="hover:text-paper">Guides</a> / {title}
+  </nav>
+  <h1 class="mt-3 text-5xl md:text-7xl">{title}</h1>
+  <div class="refractor-rule mt-4 w-28"></div>
+  <p class="mt-4 text-sm text-muted">
+    Par <a href="/about/" class="text-prizm">Nathan Wiebe, CPA</a>, collectionneur, acheteur et vendeur de cartes. Publié le 28 novembre 2026.
+  </p>
+  <p class="mt-4 max-w-prose text-paper/85" data-answer-capsule>
+    Il n'existe pas de chiffre unique. La valeur d'une carte de hockey dépend de son état, de sa cote (si elle est
+    classée ou non), de la demande pour le joueur et surtout des prix auxquels des cartes semblables se sont
+    réellement vendues. Les prix demandés ne comptent pas. Regardez les ventes conclues, ou faites regarder vos
+    cartes en personne.
+  </p>
+
+  <div class="mt-10 max-w-prose space-y-6 text-paper/90">
+    <h2 class="text-3xl">Qu'est-ce qui détermine la valeur d'une carte de hockey?</h2>
+    <p>
+      Quatre choses pèsent plus que le reste : l'état, la cote, la demande et les ventes comparables. Si l'une
+      change, le chiffre bouge. C'est pourquoi personne ne peut vous donner un prix honnête sans voir la carte.
+    </p>
+    <p>
+      <strong>L'état.</strong> Coins, bords, surface et centrage. Une carte qui semble parfaite à l'œil peut avoir un
+      coin mou ou une égratignure fine qui change le prix.
+    </p>
+    <p>
+      <strong>La cote.</strong> Une carte « brute » n'est pas classée, donc son état n'est pas vérifié. Une carte
+      classée par une société comme PSA a une note chiffrée, qui enlève une part de devinette à l'acheteur.
+    </p>
+    <p>
+      <strong>La demande.</strong> Combien de collectionneurs veulent ce joueur ou cette série en ce moment. Elle
+      bouge avec les performances, la nostalgie et le marché.
+    </p>
+    <p>
+      <strong>Les ventes comparables.</strong> Ce que des cartes identiques ou presque se sont vendues récemment. Le
+      prix demandé est un souhait. Le prix vendu est un fait.
+    </p>
+
+    <h2 class="text-3xl">Comment vérifier le prix réel d'une carte?</h2>
+    <p>Cherchez des ventes conclues de la même carte, au même état. Pas des annonces actives.</p>
+    <p>
+      Sur eBay, la page d'aide d'eBay Canada précise que les résultats des annonces terminées ne couvrent que les
+      ventes des 90 derniers jours. Pour remonter plus loin, eBay offre « Product research » (recherche de produits)
+      dans Seller Hub, qui couvre les 3 dernières années de ventes selon la page d'aide. Les vendeurs qui ont accès à
+      Seller Hub peuvent l'utiliser gratuitement.
+    </p>
+    <p>Un conseil simple. Comparez la même carte, le même état et, si elle est classée, la même note.</p>
+    <p>
+      Notre guide{' '}
+      <a href="/guides/how-much-are-my-sports-cards-worth/" class="text-prizm">How Much Are My Sports Cards Worth?</a>
+      {' '}couvre la même méthode (en anglais).
+    </p>
+
+    <h2 class="text-3xl">Une évaluation en ligne est-elle fiable?</h2>
+    <p>
+      Prenez-la comme un point de départ, pas comme un chiffre final. Un estimateur en ligne ou une offre à l'aveugle
+      est calculé pour le pire cas réaliste, parce que personne n'a vu l'état de la carte. Une personne qui l'a en
+      main change presque toujours le chiffre.
+    </p>
+    <p>
+      Dites que vous avez une boîte de cartes de votre enfance. Une offre globale par message sera prudente. Une
+      demi-heure de tri de votre côté, pour sortir les cartes de joueurs connus et en bon état, donne un meilleur
+      portrait.
+    </p>
+
+    <h2 class="text-3xl">Où faire évaluer mes cartes au Québec?</h2>
+    <p>
+      Une boutique qui achète des collections fait en pratique une évaluation informelle : elle regarde vos cartes et
+      vous fait une offre. Notre répertoire liste actuellement {buyersPhrase}. Voyez la{' '}
+      <a href="/sell/" class="text-prizm">liste par ville</a>{mtlSellPage && (
+        <>
+          {' '}ou la page de <a href="/sell/montreal/" class="text-prizm">Montréal</a>
+        </>
+      )}.
+    </p>
+    <p>
+      Appelez d'abord. Demandez si la boutique regarde les cartes de hockey et si elle fait des évaluations sans
+      rendez-vous. Notre répertoire compile des sources publiques, et le site de la boutique reste la référence pour
+      ses heures et ses services.
+    </p>
+    <p>
+      Pour une carte qui pourrait valoir la peine d'être classée avant la vente, voyez notre{' '}
+      <a href="/guides/card-grading-101/" class="text-prizm">guide de la cote des cartes</a> (en anglais) et celui sur
+      les <a href="/guides/card-grading-companies-canada/" class="text-prizm">sociétés de cote au Canada</a>.
+    </p>
+
+    <h2 class="text-3xl">Quand une vente devient-elle une question d'impôt?</h2>
+    <p>
+      Quand une carte vaut gros, l'impôt devient une vraie question. Notre guide{' '}
+      <a href="/guides/tax-on-selling-sports-cards-canada/" class="text-prizm">sur l'impôt à la vente de cartes</a>
+      {' '}(en anglais) explique à partir de quand une vente compte. Le résultat dépend de vos faits : collectionneur
+      occasionnel ou activité commerciale.
+    </p>
+    <p class="text-sm text-muted"><em>Information générale seulement. Ce n'est pas un conseil fiscal.</em></p>
+
+    <section class="mt-12">
+      <h2 class="text-2xl">FAQ</h2>
+      <dl class="mt-4 space-y-6">
+        {faqs.map((faq) => (
+          <div>
+            <dt class="font-semibold">{faq.question}</dt>
+            <dd class="mt-1 max-w-prose text-muted">
+              {faq.answer}
+              {faq.link !== undefined && (
+                <>
+                  {' '}
+                  <a href={faq.link.href} class="text-prizm">{faq.link.label}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

@@ -8,6 +8,21 @@ export interface GuideMeta {
 
 export const GUIDES: GuideMeta[] = [
   {
+    slug: 'card-shows-this-weekend-canada',
+    title: "Card Shows This Weekend in Canada: How to Find One (and Check It's Still On)",
+    dek: 'How to find sports card shows happening this weekend anywhere in Canada, what the names mean, and the one check to run before you drive.',
+  },
+  {
+    slug: 'ou-vendre-cartes-de-hockey-montreal-quebec',
+    title: 'Où vendre ses cartes de hockey à Montréal et au Québec',
+    dek: 'Boutique, salon, en ligne ou consignation : comment choisir où vendre vos cartes de hockey à Montréal et au Québec, et à quoi vous attendre.',
+  },
+  {
+    slug: 'combien-valent-mes-cartes-de-hockey',
+    title: 'Combien valent mes cartes de hockey? Comment le savoir vraiment',
+    dek: 'Comment estimer la valeur de vos cartes de hockey : état, cote, demande et ventes réelles, plus où faire évaluer votre collection au Québec.',
+  },
+  {
     slug: 'gta-vi-panini-trading-cards-canada',
     title: 'GTA VI Panini Trading Cards: A Canadian Collector’s Guide',
     dek: 'From fictional athletes to real Panini cards: what’s in the hobby box, what 1-of-1 means, and what to check before buying in Canada.',
