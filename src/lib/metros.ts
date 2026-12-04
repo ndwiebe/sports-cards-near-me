@@ -22,13 +22,15 @@ import type { ProvinceCode, Store } from './types';
  * data ("Balzac" and "Balzac (Rocky View County)") have different citySlugs,
  * so each variant is listed on its own.
  *
- * Left out on purpose (unsure of CMA membership or not in the CMA):
- * - Edmonton: Gibbons.
- * - Calgary: Okotoks.
- * - Toronto: Alliston (New Tecumseth), Orangeville; Whitby, Port Perry and
- *   Oshawa belong to the separate Oshawa CMA; Burlington belongs to Hamilton's.
- * - Ottawa: Carleton Place.
- * - Montreal: Saint-Jean-sur-Richelieu.
+ * Left out on purpose (not in the CMA):
+ * - Calgary: Okotoks (in the wider Calgary Metropolitan Region, not the CMA).
+ * - Toronto: Whitby, Port Perry and Oshawa belong to the separate Oshawa CMA;
+ *   Burlington belongs to Hamilton's.
+ *
+ * Checked 2026-12-03 against the CMA municipality tables on Wikipedia (which
+ * cite Statistics Canada's 2021 census) and added: Gibbons (Edmonton),
+ * Orangeville and Alliston / New Tecumseth (Toronto), Carleton Place (Ottawa),
+ * Saint-Jean-sur-Richelieu (Montreal).
  */
 export interface MetroTown {
   province: ProvinceCode;
@@ -53,7 +55,7 @@ export const METROS: MetroDefinition[] = [
     towns: [
       // Etobicoke is a district of the City of Toronto that the data files as its own city.
       'etobicoke', 'mississauga', 'brampton', 'markham', 'vaughan', 'richmond-hill', 'oakville',
-      'milton', 'ajax', 'aurora', 'newmarket', 'bolton',
+      'milton', 'ajax', 'aurora', 'newmarket', 'bolton', 'orangeville', 'alliston-new-tecumseth',
     ].map(on),
   },
   {
@@ -72,13 +74,13 @@ export const METROS: MetroDefinition[] = [
   {
     province: 'AB',
     citySlug: 'edmonton',
-    towns: ['sherwood-park', 'st-albert', 'spruce-grove', 'leduc', 'fort-saskatchewan'].map(ab),
+    towns: ['sherwood-park', 'st-albert', 'spruce-grove', 'leduc', 'fort-saskatchewan', 'gibbons'].map(ab),
   },
   {
     province: 'ON',
     citySlug: 'ottawa',
     // The Ottawa-Gatineau CMA spans the river; the only Quebec-side town with shops is Gatineau.
-    towns: [qc('gatineau')],
+    towns: [qc('gatineau'), on('carleton-place')],
   },
   {
     province: 'QC',
@@ -90,7 +92,7 @@ export const METROS: MetroDefinition[] = [
       'dollard-des-ormeaux', 'kahnawake', 'chateauguay', 'candiac', 'saint-bruno-de-montarville',
       'sainte-julie', 'sainte-catherine', 'beloeil', 'mcmasterville', 'saint-amable', 'blainville',
       'terrebonne', 'mascouche', 'repentigny', 'l-assomption', 'mirabel', 'saint-eustache',
-      'sainte-therese', 'saint-jerome', 'vaudreuil-dorion',
+      'sainte-therese', 'saint-jerome', 'vaudreuil-dorion', 'saint-jean-sur-richelieu',
     ].map(qc),
   },
 ];

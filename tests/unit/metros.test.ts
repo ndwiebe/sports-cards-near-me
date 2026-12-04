@@ -54,9 +54,14 @@ describe('metroAreaStores', () => {
     }
   });
 
-  it('Ottawa picks up the Gatineau shops across the river', () => {
+  it('Ottawa picks up the Gatineau shops across the river and Carleton Place', () => {
     const area = metroAreaStores(stores, 'ON', 'ottawa');
-    expect(area.length).toBeGreaterThan(0);
-    expect(area.every((a) => a.store.citySlug === 'gatineau' && a.store.province === 'QC')).toBe(true);
+    const towns = new Set(area.map((a) => `${a.store.province}::${a.store.citySlug}`));
+    expect(towns).toEqual(new Set(['QC::gatineau', 'ON::carleton-place']));
+  });
+
+  it('Edmonton includes Gibbons and Calgary leaves Okotoks out', () => {
+    expect(metroAreaStores(stores, 'AB', 'edmonton').some((a) => a.store.citySlug === 'gibbons')).toBe(true);
+    expect(metroAreaStores(stores, 'AB', 'calgary').some((a) => a.store.citySlug === 'okotoks')).toBe(false);
   });
 });
