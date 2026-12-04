@@ -1,4 +1,5 @@
 import { nearestStoresToCityWithDistance, type NearbyStore } from './nearby';
+import type { ResellerRecord } from './resellers';
 import type { ProvinceCode, Store } from './types';
 
 /**
@@ -120,4 +121,21 @@ export function metroAreaStores(
     limit: Number.POSITIVE_INFINITY,
     maxKm: MAX_PLAUSIBLE_KM,
   }).filter(({ store }) => members.has(`${store.province}::${store.citySlug}`));
+}
+
+/** Verified resellers based in a metro's surrounding towns, by name. Uses the same member
+ * list as metroAreaStores, so a reseller in Sherwood Park shows on the Edmonton page. Empty
+ * for any city that is not a metro. Resellers in the metro city itself are excluded: the page
+ * already lists those on their own. */
+export function metroAreaResellers(
+  all: ResellerRecord[],
+  province: ProvinceCode,
+  citySlug: string,
+): ResellerRecord[] {
+  const metro = METROS.find((m) => m.province === province && m.citySlug === citySlug);
+  if (metro === undefined) return [];
+  const members = new Set(metro.towns.map((t) => `${t.province}::${t.citySlug}`));
+  return all
+    .filter((r) => members.has(`${r.province}::${r.citySlug}`))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }

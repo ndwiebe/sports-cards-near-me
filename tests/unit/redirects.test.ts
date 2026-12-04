@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import redirectMap from '../../src/data/redirects.json';
 import storesJson from '../../src/data/stores.json';
 import showsJson from '../../src/data/shows.json';
+import resellersJson from '../../src/data/resellers.json';
 import type { ProvinceCode, Store } from '../../src/lib/types';
 import { PROVINCES } from '../../src/lib/types';
 import type { ShowRecord } from '../../src/lib/shows';
@@ -11,6 +12,8 @@ const stores = storesJson as Store[];
 const shows = showsJson as ShowRecord[];
 const liveStoreSlugs = new Set(stores.map((s) => s.slug));
 const liveShowSlugs = new Set(shows.map((s) => s.slug));
+// /resellers/<slug>/ -- a shop that became a reseller redirects to its own reseller page.
+const liveResellerSlugs = new Set((resellersJson as { slug: string }[]).map((r) => r.slug));
 // /shows/series/<slug>/ is a second show-related route (Q4 Phase 2a, added
 // 2026-09-23) with its own slug space, generated the same way the live show
 // pages are -- guarded here so a future series redirect can't shadow one, the
@@ -64,14 +67,17 @@ describe('redirect map', () => {
     }
   });
 
-  it('every target resolves to a live store, show, or city page — a redirect into a 404 is worse than the 404', () => {
+  it('every target resolves to a live store, reseller, show, or city page — a redirect into a 404 is worse than the 404', () => {
     for (const [from, to] of entries) {
       const storeSlug = (to as string).match(/^\/store\/(.+)\/$/)?.[1];
+      const resellerSlug = (to as string).match(/^\/resellers\/(.+)\/$/)?.[1];
       const seriesSlug = (to as string).match(/^\/shows\/series\/(.+)\/$/)?.[1];
       const showSlug = (to as string).match(/^\/shows\/(.+)\/$/)?.[1];
       const ok = storeSlug !== undefined
         ? liveStoreSlugs.has(storeSlug)
-        : seriesSlug !== undefined
+        : resellerSlug !== undefined
+          ? liveResellerSlugs.has(resellerSlug)
+          : seriesSlug !== undefined
           ? liveSeriesSlugs.has(seriesSlug)
           : liveProvinceHubPaths.has(to as string)
             ? true

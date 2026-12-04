@@ -18,9 +18,10 @@ describe('reseller page indexing', () => {
     expect(resellersTooThinToIndex(50)).toBe(false);
   });
 
-  it('matches the live data — today the network is empty', () => {
-    expect((resellersJson as unknown[]).length).toBe(0);
-    expect(resellersTooThinToIndex((resellersJson as unknown[]).length)).toBe(true);
+  it('the flag agrees with whatever count the live data has (0, 1 or many)', () => {
+    // Never pin the count itself: the sheet's reseller list changes on its own schedule.
+    const count = (resellersJson as unknown[]).length;
+    expect(resellersTooThinToIndex(count)).toBe(count < MIN_RESELLERS_TO_INDEX);
   });
 
   it('both pages ask Base for a conditional noindex, never a hardcoded one', () => {
