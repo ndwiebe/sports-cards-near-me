@@ -1,0 +1,319 @@
+---
+import Base from '../../layouts/Base.astro';
+import Byline from '../../components/Byline.astro';
+import storesJson from '../../data/stores.json';
+import type { Store } from '../../lib/types';
+import { isBuyer, buyersInCity } from '../../lib/sell';
+import { isPokemonShop } from '../../lib/tcg';
+import {
+  MIN_REVIEWS_FOR_TOP,
+  bySportsCardRank,
+  carriesSportsCards,
+  isConfirmedTcgOnly,
+  absoluteUrl,
+  breadcrumbListLd,
+  faqPageLd,
+  ldJson,
+  type FaqItem,
+} from '../../lib/seo';
+
+// The directory figures on this page (shop counts, ratings, the ranked list, buyers, Pokémon)
+// are computed from stores.json at build time, so they move with the daily re-bake instead of
+// going stale. The editorial parts (the second test, the shop-website quotes, the street
+// clusters) are hand-written and were checked by hand on QUOTES_CHECKED.
+const QUOTES_CHECKED = 'December 4, 2026';
+const PUBLISHED = '2026-12-04';
+
+const stores = storesJson as Store[];
+const ontario = stores.filter((s) => s.province === 'ON');
+const ontarioCities = new Set(ontario.map((s) => s.citySlug)).size;
+const cityStores = ontario.filter((s) => s.citySlug === 'toronto');
+const cityRated = cityStores.filter((s) => s.rating !== undefined);
+const avgRating =
+  Math.round((cityRated.reduce((sum, s) => sum + (s.rating ?? 0), 0) / cityRated.length) * 10) / 10;
+
+const countIn = (slug: string): number => ontario.filter((s) => s.citySlug === slug).length;
+const markhamCount = countIn('markham');
+const mississaugaCount = countIn('mississauga');
+const vaughanCount = countIn('vaughan');
+// The data files Total Sports Cards (3505 Lake Shore Blvd W) under its own "Etobicoke" city, so it
+// is not one of Toronto's own shops. It shows up in the Toronto page's nearby-shops section instead.
+const etobicokeOwnCity = ontario.filter((s) => s.citySlug === 'etobicoke');
+
+// Test one: the site's own rule (rating, 20+ reviews, weighted order). Test two is mine: at least one sport tagged.
+const reviewed = cityStores.filter((s) => s.rating !== undefined && (s.reviewCount ?? 0) >= MIN_REVIEWS_FOR_TOP);
+const tcgOnly = reviewed.filter(isConfirmedTcgOnly);
+const noTags = reviewed.filter((s) => !carriesSportsCards(s) && !isConfirmedTcgOnly(s));
+const ranked = reviewed.filter(carriesSportsCards).sort(bySportsCardRank);
+const unrankedSports = cityStores.filter((s) => !reviewed.includes(s) && carriesSportsCards(s));
+const rankedBuyers = ranked.filter(isBuyer);
+const cityBuyers = buyersInCity(stores, 'ON', 'toronto');
+const pokemonCount = cityStores.filter(isPokemonShop).length;
+const top = ranked[0];
+
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty'];
+function words(n: number): string {
+  if (n < 20) return ONES[n] ?? String(n);
+  if (n >= 50) return String(n);
+  const t = TENS[Math.floor(n / 10)] ?? '';
+  return n % 10 === 0 ? t : `${t}-${ONES[n % 10]}`;
+}
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const num = (n: number): string => n.toLocaleString('en-CA');
+
+/** Short names for prose; the ranked list below uses the full listing name. */
+const SHORT: Record<string, string> = {
+  'hope-club-collectibles-sports-cards-and-trading-card-games-toronto': 'Hope Club Collectibles',
+  'cardify-hobby-cards-collectibles-sports-tcgs-toronto': 'Cardify Hobby',
+  'dolly-s-sports-cards-toronto': "Dolly's Sports Cards",
+  'dolly-s-toys-games-toronto-toronto': "Dolly's Toys & Games Toronto",
+  'aj-sports-autographed-memorabilia-toronto': 'AJ Sports',
+  'royalty-cards-and-collectibles-toronto': 'Royalty',
+};
+const short = (s: Store): string => SHORT[s.slug] ?? s.name;
+function joinWithAnd(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+/** The district in an address, e.g. "Etobicoke" from "1530 Albion Rd unit 52, Etobicoke, ON M9V 1B4". */
+function districtOf(s: Store): string {
+  const parts = s.address.split(',').map((p) => p.trim());
+  const i = parts.findIndex((p) => /^ON\b/.test(p));
+  return i > 0 ? (parts[i - 1] ?? s.city) : s.city;
+}
+const stars = (n: number | undefined): string => (n === undefined ? '' : n.toFixed(1));
+const reviewWord = (n: number): string => (n === 1 ? 'review' : 'reviews');
+
+const title = `Best Card Shops in Toronto, Ontario: ${ranked.length} Ranked on Real Review Data`;
+const description = `Toronto has ${cityStores.length} card shops in our directory. Here are the ${ranked.length} that clear our ${MIN_REVIEWS_FOR_TOP}-review bar and list a sport, ranked on Google ratings, plus which ones buy cards.`;
+const pagePath = '/guides/best-card-shops-toronto/';
+
+const second = ranked[1];
+const third = ranked[2];
+const capsule =
+  top !== undefined && second !== undefined && third !== undefined
+    ? `${short(top)} in ${districtOf(top)} ranks first among Toronto's sports card shops in our directory, with a Google rating of ${stars(top.rating)} from ${top.reviewCount} reviews. ${short(second)} and ${short(third)} follow. Toronto has ${cityStores.length} shops listed, and ${ranked.length} pass two tests: ${MIN_REVIEWS_FOR_TOP} or more reviews, and at least one sport tagged. "Best" here means ranked on that public data.`
+    : `Toronto has ${cityStores.length} shops listed in our directory. "Best" here means ranked on public Google review data.`;
+
+const faqs: FaqItem[] = [
+  {
+    question: 'How many card shops are in Toronto?',
+    answer: `Our directory lists ${cityStores.length} in Toronto, Ontario, and ${ranked.length} of them clear our review bar and list a sport.`,
+    link: { href: '/ontario/toronto/', label: 'See the full Toronto directory.' },
+  },
+  {
+    question: 'Which Toronto card shop is rated highest?',
+    answer:
+      top !== undefined
+        ? `${short(top)} ranks first: a Google rating of ${stars(top.rating)} from ${top.reviewCount} reviews. The ranking weights review volume, so it isn't just the highest star average.`
+        : 'No Toronto shop currently clears our review bar, so we are not naming a first-ranked shop.',
+  },
+  {
+    question: 'Do Toronto card shops buy collections?',
+    answer:
+      cityBuyers.length > 0
+        ? `Yes. ${cap(words(cityBuyers.length))} Toronto ${cityBuyers.length === 1 ? 'shop lists' : 'shops list'} buying collections as a service. ${cityBuyers[0]!.name} ranks first among them.`
+        : 'None of the Toronto shops in our directory currently list buying collections as a service.',
+    link: { href: '/sell/toronto/', label: 'See shops that buy in Toronto.' },
+  },
+  {
+    question: 'Why aren\'t the Pokémon and Magic shops in this ranking?',
+    answer: `The ones whose listings tag only trading card games, and no sport, are left out. ${cap(words(pokemonCount))} Toronto shops carry Pokémon, and some of them are ranked above.`,
+    link: { href: '/pokemon/toronto/', label: `The Pokémon page lists all ${pokemonCount}.` },
+  },
+  {
+    question: 'Are Toronto\'s card shops all downtown?',
+    answer: 'No. Several are in Etobicoke, North York, Scarborough and East York. Check the address on each listing before you go, and confirm hours with the shop.',
+  },
+];
+
+const breadcrumbLd = breadcrumbListLd([
+  { name: 'Home', url: absoluteUrl(Astro.site, '/') },
+  { name: 'Guides', url: absoluteUrl(Astro.site, '/guides/') },
+  { name: title, url: absoluteUrl(Astro.site, pagePath) },
+]);
+const articleLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: PUBLISHED,
+  author: {
+    '@type': 'Person',
+    name: 'Nathan Wiebe',
+    jobTitle: 'Chartered Professional Accountant',
+    url: new URL('/about/', Astro.site).href,
+  },
+  publisher: { '@type': 'Organization', name: 'Sports Cards Near Me' },
+};
+const faqLd = faqPageLd(faqs);
+
+const linkClass = 'text-prizm';
+---
+<Base title={`${title} | Sports Cards Near Me`} description={description}>
+  <script type="application/ld+json" set:html={ldJson(articleLd)} />
+  <script type="application/ld+json" set:html={ldJson(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={ldJson(faqLd)} />
+
+  <nav class="mt-6 text-sm text-muted"><a href="/guides/" class="hover:text-paper">Guides</a> / {title}</nav>
+  <h1 class="mt-3 text-5xl md:text-7xl">{title}</h1>
+  <div class="refractor-rule mt-4 w-28"></div>
+  <Byline published={PUBLISHED} modified={PUBLISHED} />
+  <p class="mt-4 max-w-prose text-paper/85" data-answer-capsule>{capsule}</p>
+
+  <div class="mt-10 max-w-prose space-y-6 text-paper/90">
+    <h2 class="text-3xl">How many card shops are in Toronto?</h2>
+    <p>
+      Our <a href="/ontario/toronto/" class={linkClass}>Toronto page</a> lists {cityStores.length}, the most of any city in Ontario.
+      The province has {ontario.length} across {ontarioCities} cities. {cap(words(cityRated.length))} of the {cityStores.length} carry a public Google rating,
+      and they average {avgRating.toFixed(1)}.
+    </p>
+    <p>
+      "Toronto" on our site includes shops with Etobicoke, North York, Scarborough, East York and York in their addresses.
+      The suburbs get their own pages: <a href="/ontario/markham/" class={linkClass}>Markham</a> has {markhamCount} shops,
+      <a href="/ontario/mississauga/" class={linkClass}>Mississauga</a> {mississaugaCount} and
+      <a href="/ontario/vaughan/" class={linkClass}>Vaughan</a> {vaughanCount}.
+      {etobicokeOwnCity.length > 0 && (
+        <>
+          {' '}One Etobicoke shop is filed under its own Etobicoke city instead, so it isn't in those {cityStores.length} or in the ranking below:
+          {' '}{etobicokeOwnCity.map((s, i) => (
+            <>{i > 0 && ', '}<a href={`/store/${s.slug}/`} class={linkClass}>{s.name}</a>{s.rating !== undefined && s.reviewCount !== undefined && ` (${stars(s.rating)} from ${s.reviewCount} ${reviewWord(s.reviewCount)})`}</>
+          ))}.
+          {' '}It appears in the nearby-shops section of the Toronto page.
+        </>
+      )}
+    </p>
+
+    <h2 class="text-3xl">How does a shop make this list?</h2>
+    <p>
+      Two tests. The first is ours, the same one the Toronto page uses: a public Google rating, at least {MIN_REVIEWS_FOR_TOP} reviews,
+      and an order weighted for review volume. Nobody pays for a place.
+      {unrankedSports.find((s) => s.rating !== undefined) !== undefined && (() => {
+        const thin = unrankedSports.find((s) => s.rating !== undefined)!;
+        return <>{' '}{thin.name}, for example, has a {stars(thin.rating)} from {thin.reviewCount} {reviewWord(thin.reviewCount ?? 0)}. That's too thin to rank, so it stays off.</>;
+      })()}
+    </p>
+    <p>
+      The second test is mine. The shop's listing has to tag at least one sport. Of the {reviewed.length} Toronto shops with {MIN_REVIEWS_FOR_TOP} or more reviews,
+      {' '}{tcgOnly.length} are tagged only for trading card games like Pokémon and Magic. Real shops, wrong list.
+      They're on the <a href="/pokemon/toronto/" class={linkClass}>Toronto Pokémon page</a>.
+    </p>
+    <p>
+      {cap(words(noTags.length))} more have no tags at all. Cyber City Comix is a comic shop, and its own Cards page describes "all the major card games."
+      Illusionary's site leads with Pop toys and figures. Both sit out until their listings tag a sport.
+      If you know better, <a href="/suggest/" class={linkClass}>tell us</a>.
+    </p>
+
+    <h2 class="text-3xl">Which Toronto card shops rank highest?</h2>
+    <p>All {ranked.length}, in order. Ratings and review counts come from our directory and refresh with the daily re-bake.</p>
+    <ol role="list" class="space-y-3">
+      {ranked.map((s, i) => (
+        <li class="rounded-xl border border-bord bg-panel p-4">
+          <a href={`/store/${s.slug}/`} class="text-xl font-semibold hover:text-prizm">{i + 1}. {s.name}</a>
+          <p class="mt-1 text-sm text-muted">
+            {s.address}
+            {s.rating !== undefined && (
+              <span class="text-gold">
+                {' '}· ★ {stars(s.rating)}
+                {s.reviewCount !== undefined && <span class="text-muted"> ({num(s.reviewCount)} Google {reviewWord(s.reviewCount)})</span>}
+              </span>
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+    <p>
+      {unrankedSports.length > 0 && (
+        <>
+          {cap(words(unrankedSports.length))} sports-tagged {unrankedSports.length === 1 ? 'shop is' : 'shops are'} listed but not ranked:
+          {' '}{joinWithAnd(unrankedSports.map((s) => `${s.name} (${s.rating === undefined ? 'no public rating yet' : `${s.reviewCount} ${reviewWord(s.reviewCount ?? 0)}`})`))}.
+          {' '}Unranked doesn't mean bad.
+        </>
+      )}
+    </p>
+
+    <h2 class="text-3xl">What do the top shops say about themselves?</h2>
+    <p>
+      Hope Club's site calls it a hobby store card shop carrying Pokémon TCG and sports cards, "panini, Topps and more."
+      It's in Albion Mall, near the inside entrance to Canadian Tire, so this is a mall trip, not a downtown stop.
+      The site also says to call (647) 721-HOPE for the full in-store inventory. I'd just make that call before driving out.
+    </p>
+    <p>
+      Cardify describes itself as a Toronto trading card store offering Pokémon, sports cards and Magic, among others.
+      Clutch Games says it has "a massive assortment of sports cards &amp; TCG Cards" in a downtown Toronto store.
+      Both mix TCGs in with the sports cards.
+    </p>
+    <p>
+      401 Games has far more reviews than anyone else here, and its site is titled "Board Games, Sports &amp; Trading Cards."
+      Relikks says it carries sports cards from "all the major brands," sealed boxes and "hard to find singles."
+    </p>
+    <p>
+      Some ranked shops lead with something else, so check before you go. AJ Sports' site description calls it the trusted source
+      for autographed hockey memorabilia. DJK Entertainment's own description is Funko Pops and Pokémon cards.
+      Royalty's front page says "Shop Pokemon, One Piece &amp; More." All three are tagged for sports in the directory, so they stay.
+      Ya, it's a judgment call.
+    </p>
+
+    <h2 class="text-3xl">Where in Toronto are these shops?</h2>
+    <p>
+      Spread out, but a few streets repeat. Clutch Games (394) and Dolly's Sports Cards (222) are both on Spadina Ave.
+      Cardify (514) and Chonky Collectibles (438) are both on Queen St W. Yonge St has 401 Games at 431 and Relikks way up at 3235.
+    </p>
+    <p>
+      So a Saturday downtown can cover four of the {ranked.length} on two streets. The number one shop is out in {top !== undefined ? districtOf(top) : 'the suburbs'}, and that's a different day.
+    </p>
+
+    <h2 class="text-3xl">Which Toronto card shops buy cards?</h2>
+    <p>
+      {cap(words(rankedBuyers.length))} of the {ranked.length} carry the "Buys" tag in our directory: {joinWithAnd(rankedBuyers.map(short))}.
+      Across all of Toronto, {cityBuyers.length} shops list buying collections, and the
+      <a href="/sell/toronto/" class={linkClass}>Toronto sell page</a> ranks them.
+    </p>
+    <p>
+      Some shops say it on their own sites. 401 Games runs a "WE BUY YOUR CARDS" banner and links a buylist.
+      BeardyCards says it's "Always buying collections." Royalty says to bring in singles, sealed product or full binders for cash or store credit.
+    </p>
+    <p>
+      Say you've got a shoebox of 1990s hockey and you're not sure it's worth anyone's time. Message first, and ask if they buy sports cards
+      specifically, because a TCG buylist isn't the same thing. Then read our guide to
+      <a href="/guides/selling-your-collection/" class={linkClass}>selling your collection</a> before you quote anyone a number.
+    </p>
+
+    <h2 class="text-3xl">Is a card show better than a shop?</h2>
+    <p>
+      Different job. A shop is one inventory and a regular face. A show is a room of tables. Hunting one specific card? I'd go to a show.
+      Selling a binder this week? A shop that buys is quicker. Our <a href="/shows/ontario/" class={linkClass}>Ontario show calendar</a>
+      and the <a href="/shows/this-weekend/" class={linkClass}>this weekend page</a> list what's coming.
+      Shows change, so confirm the date, hours and venue with the organizer before you travel.
+    </p>
+
+    <section class="mt-12">
+      <h2 class="text-2xl">FAQ</h2>
+      <dl class="mt-4 space-y-6">
+        {faqs.map((faq) => (
+          <div>
+            <dt class="font-semibold">{faq.question}</dt>
+            <dd class="mt-1 max-w-prose text-muted">
+              {faq.answer}
+              {faq.link !== undefined && (
+                <>
+                  {' '}
+                  <a href={faq.link.href} class={linkClass}>{faq.link.label}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <p class="text-sm text-muted">
+      <em>Ratings, review counts and shop counts update daily with the directory. What the shops say about themselves was checked {QUOTES_CHECKED}.
+      Hours, stock and prices aren't listed here: check the shop's own listing.</em>
+    </p>
+  </div>
+</Base>

@@ -8,6 +8,11 @@ export interface GuideMeta {
 
 export const GUIDES: GuideMeta[] = [
   {
+    slug: 'best-card-shops-toronto',
+    title: 'Best Card Shops in Toronto, Ontario: 13 Ranked on Real Review Data',
+    dek: "Toronto's sports card shops ranked on Google ratings weighted for review volume, plus which ones buy cards.",
+  },
+  {
     slug: 'hockey-card-podcasts',
     title: "6 Hockey Card Podcasts Worth Listening To (and Where to Start)",
     dek: "Six hockey card podcasts, with one starter episode for each and what makes it a good first listen.",
