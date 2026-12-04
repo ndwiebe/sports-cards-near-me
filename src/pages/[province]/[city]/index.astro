@@ -22,6 +22,9 @@ const THIN_CITY_SHOP_COUNT = 1;
 const NEARBY_SHOP_LIMIT = 5;
 const UPCOMING_SHOW_LIMIT = 5;
 const NEARBY_RANKED_SEARCH_LIMIT = 40;
+// Metro pages (Toronto lists 81 shops) show this many area shops up front; the rest sit
+// in a native <details> so every shop link stays in the HTML but the phone page stays short.
+const METRO_AREA_INITIAL_LIMIT = 12;
 
 // Paths come from open AND closed shops. 11 cities had their only shop marked closed
 // on 2026-08-28; building paths from stores.json alone silently deleted 11 city pages
@@ -78,6 +81,8 @@ const crownless = !noneOpen && topRated === undefined;
 // Metro cities (six of them) also list shops in the surrounding towns. Computed first so
 // the "Nearby shops" block below can skip anything already shown in that section.
 const areaStores = metroAreaStores(stores, province.code, cityGroup.citySlug);
+const areaFirst = areaStores.slice(0, METRO_AREA_INITIAL_LIMIT);
+const areaRest = areaStores.slice(METRO_AREA_INITIAL_LIMIT);
 const areaSlugs = new Set(areaStores.map(({ store }) => store.slug));
 const nearbyStores = cityGroup.stores.length === THIN_CITY_SHOP_COUNT || noneOpen || crownless
   ? nearestStoresToCity([...stores, ...(closedStoresJson as Store[])], province.code, cityGroup.citySlug, { limit: NEARBY_SHOP_LIMIT })
@@ -225,7 +230,7 @@ const pageDescription = cityDescription(cityGroup.city, province.name, cityGroup
         These shops are in towns around {cityGroup.city}. Each one is listed with its own town and how far it is.
       </p>
       <ul role="list" class="mt-6 grid gap-3 sm:grid-cols-2">
-        {areaStores.map(({ store, km }) => (
+        {areaFirst.map(({ store, km }) => (
           <li>
             <a href={`/store/${store.slug}/`} data-metro-area-shop={store.slug} class="block rounded-xl border border-bord bg-panel p-4 hover:border-prizm">
               <span class="font-semibold">{store.name}</span>
@@ -234,6 +239,25 @@ const pageDescription = cityDescription(cityGroup.city, province.name, cityGroup
           </li>
         ))}
       </ul>
+      {areaRest.length > 0 && (
+        <details class="group mt-3" data-metro-area-more>
+          <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl border border-prizm bg-panel px-4 py-3 text-sm font-semibold text-prizm hover:bg-well [&::-webkit-details-marker]:hidden">
+            <span>Show all {areaStores.length} shops in the {cityGroup.city} area</span>
+            <span aria-hidden="true" class="ml-3 text-lg leading-none group-open:hidden">+</span>
+            <span aria-hidden="true" class="ml-3 hidden text-lg leading-none group-open:inline">&minus;</span>
+          </summary>
+          <ul role="list" class="mt-3 grid gap-3 sm:grid-cols-2">
+            {areaRest.map(({ store, km }) => (
+          <li>
+            <a href={`/store/${store.slug}/`} data-metro-area-shop={store.slug} class="block rounded-xl border border-bord bg-panel p-4 hover:border-prizm">
+              <span class="font-semibold">{store.name}</span>
+              <span class="block text-sm text-muted">{store.city}, {store.province} · {Math.round(km)} km away</span>
+            </a>
+          </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   )}
 
