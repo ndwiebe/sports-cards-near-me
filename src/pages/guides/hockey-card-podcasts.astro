@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import { absoluteUrl, breadcrumbListLd, ldJson } from '../../lib/seo';
+
+const title = "6 Hockey Card Podcasts Worth Listening To (and Where to Start)";
+const description = "Six hockey card podcasts, with one starter episode for each and what makes it a good first listen.";
+const pagePath = '/guides/hockey-card-podcasts/';
+const author = 'Nathan Wiebe, CPA';
+const breadcrumb = breadcrumbListLd([
+  { name: 'Home', url: absoluteUrl(Astro.site, '/') },
+  { name: 'Guides', url: absoluteUrl(Astro.site, '/guides/') },
+  { name: title, url: absoluteUrl(Astro.site, pagePath) },
+]);
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: absoluteUrl(Astro.site, pagePath),
+  author: { '@type': 'Person', name: author },
+  publisher: { '@type': 'Organization', name: 'Sports Cards Near Me' },
+};
+---
+<Base title={`${title} | Sports Cards Near Me`} description={description}>
+  <script type="application/ld+json" set:html={ldJson(article)} />
+  <script type="application/ld+json" set:html={ldJson(breadcrumb)} />
+  <header class="mt-8 rounded-2xl border border-bord bg-panel px-5 py-9 md:px-12 md:py-14">
+    <nav aria-label="Breadcrumb" class="text-sm text-muted">
+      <a href="/guides/" class="underline hover:text-paper">Guides</a> / Collecting
+    </nav>
+    <h1 class="mt-3 max-w-[20ch] text-5xl md:text-7xl">{title}</h1>
+    <div class="refractor-rule mt-4 w-28"></div>
+    <p class="mt-4 text-sm text-muted">By {author} · Slab Savvy CPA</p>
+  </header>
+  <article class="mt-8 max-w-prose space-y-5 text-paper/90">
+    <p>If you only add one hockey card podcast to your rotation, make it <strong>Hockey Cards Gongshow</strong>. If you want something that feels more like talking cards over coffee, go with <strong>Caffeine and Cardboard</strong>.</p>
+    <p>The harder question is which episode to send someone. I want a topic I can get into without knowing the hosts or listening to last week’s show. But I also want to hear the people and segments I’ll get if I subscribe. A great interview can be the most popular episode and still be the wrong place to start.</p>
+    <h2 class="pt-4 text-3xl">1. Hockey Cards Gongshow</h2>
+    <p>Gongshow is my first pick because it covers the whole hobby. You can go from an old Hall of Famer’s cards to the latest Upper Deck release to a listener making a case for a take you completely disagree with. There’s usually room for the cards people actually collect, too.</p>
+    <p><strong>Start with:</strong> <a class="underline hover:text-paper" href="https://www.buzzsprout.com/1992061/episodes/19566000-bigger-than-a-gretzky-rookie-psa-10-plus-more-spicy-hobby-hot-takes-top-5-ridiculously-early-ultimate-collection-sales-phil-s-5-favorite-pc-cards-saskatoon-update-w-carter-justin-return-of-splendor-bounties-gon">#416: Bigger Than a Gretzky Rookie PSA 10?!</a>. Would you rather have Celebrini’s one-of-one Young Guns or a Gretzky rookie in a PSA 10? You don’t need to know the show to have an opinion on that one. You get Phil’s favourite cards, product talk and pickups too, so you’ll get a feel for the regular show. <a class="underline hover:text-paper" href="https://www.youtube.com/watch?v=ogobHUnDMro&amp;t=3078s">Short on time? Start with the hot-takes segment on YouTube (51:18)</a>.</p>
+    <p><a class="underline hover:text-paper" href="https://www.hockeycardsgongshow.com/">Official site</a> · <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/hockey-cards-gongshow/id1625469601">Apple Podcasts</a> · <a class="underline hover:text-paper" href="https://www.hockeycardsgongshow.com/hockey-cards-101">Hockey Cards 101</a></p>
+    <h2 class="pt-4 text-3xl">2. Caffeine and Cardboard</h2>
+    <p>Andrew, Eric and Tori collect differently, and that’s what makes this one work. One person is happy chasing a set. Someone else would rather put that money into a few cards they’re excited to keep. If you’ve ever looked at a stack of cards and wondered how you ended up buying half of them, you’ll fit right in.</p>
+    <p><strong>Start with:</strong> <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/episode-2-building-a-collection-with-purpose/id6787311045?i=1000775535504">#2: Building a Collection with Purpose</a>. Andrew, Eric and Tori open this one together. They get into why they collect what they collect, the cards they regret selling, and how their tastes have changed. Then they open some packs. You don’t need to have heard episode one.</p>
+    <p><a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/caffeine-and-cardboard/id6787311045">Apple Podcasts</a></p>
+    <h2 class="pt-4 text-3xl">3. Top Shelf Cookie Sniper</h2>
+    <p>Jay is good when you want an actual opinion about buying cards. There’s always another rookie everyone says you need to buy right now. It’s worth hearing someone talk through what happens when the attention moves on.</p>
+    <p><strong>Start with:</strong> <a class="underline hover:text-paper" href="https://podcasts.apple.com/us/podcast/episode-3-the-card-market-truth-most-collectors-learn/id1697648005?i=1000788615254">The Card Market Truth Most Collectors Learn Too Late</a>. Jay compares modern prospects with established players and gets into why rookie prices can fall even when the player is still good. It’s a useful listen before you pay the price everyone was paying last week.</p>
+    <p><a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/top-shelf-cookie-sniper-hockey-card-podcast/id1697648005">Apple Podcasts</a> · <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/episode-5-passion-behind-card-collecting-our-interview/id1697648005?i=1000792304085">Jay’s interview with Eric from Caffeine and Cardboard</a></p>
+    <h2 class="pt-4 text-3xl">4. Puck Junk Hockey Podcast</h2>
+    <p>Puck Junk is where I’d send someone who wants to hear people talk about the <em>set</em>. The base cards, the design, the rookies they included and the ones they left out. A checklist can tell you what’s in a box. These guys get into whether any of it is worth collecting.</p>
+    <p><strong>Start with:</strong> <a class="underline hover:text-paper" href="https://puckjunk.com/2024/03/08/podcast-182/">#182: Connor Bedard Young Guns Mania</a>. Sal, Tim and Clemente were all there when Bedard’s Young Guns dropped. The prices are from 2024, but the question is still good: how much of what you’re paying is for the card, and how much is for the chase? It was <a class="underline hover:text-paper" href="https://puckjunk.com/2025/01/06/puck-junks-top-podcasts-of-2024/">their second-most-listened-to episode of 2024</a>. If you’re more interested in the cards you grew up with, go next to <a class="underline hover:text-paper" href="https://puckjunk.com/2024/02/03/podcast-177/">#177 on 1993–94 Upper Deck</a>.</p>
+    <p><a class="underline hover:text-paper" href="https://puckjunk.com/category/puck-junk-podcast/">Podcast archive and show notes</a> · <a class="underline hover:text-paper" href="https://podcasts.apple.com/us/podcast/puck-junk-hockey-podcast/id1481715680">Apple Podcasts</a></p>
+    <h2 class="pt-4 text-3xl">5. Hockey Card Haven</h2>
+    <p>If the first thing you look up after a big game is what the player’s Young Guns is selling for, this is your show. Mike and Anthony spend more time on prices and grading than the other shows here.</p>
+    <p><strong>Start with:</strong> <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/hockey-card-market-shakeup-biggest-risers-biggest-losers/id1757005205?i=1000802565963">Biggest Risers, Biggest Losers &amp; a Positive PSA Update</a>. Both hosts are there, and you get a good cross-section of the show: what’s moving, their $1,000 card challenge, a Young Guns guessing game and a PSA update. The prices are a snapshot; how they talk through the moves is the part worth hearing.</p>
+    <p><a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/hockey-card-haven/id1757005205">Apple Podcasts</a> · <a class="underline hover:text-paper" href="https://open.spotify.com/show/5bMxDVBWfyZ6CVDERisDI5">Spotify</a></p>
+    <h2 class="pt-4 text-3xl">6. Center Ice Card Cast</h2>
+    <p>Aaron and Eric are the pick if your favourite part of talking cards is asking, “What’d you pick up?” There’s enough room for a card to be interesting even if it isn’t the biggest sale of the week.</p>
+    <p><strong>Start with:</strong> <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/center-ice-card-cast-ep-137-whales-grails-whats-what/id1516522160?i=1000789259211">#137: Whales &amp; Grails</a>. Both hosts bring mail days, talk about the cards collectors spend years trying to land, and open a box. It’s an easy one to get into because most of us already know which card we’d name.</p>
+    <p><a class="underline hover:text-paper" href="https://rss.com/podcasts/center-ice-card-cast/">Official podcast feed</a> · <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/hockey-card-podcast/id1516522160">Apple Podcasts</a></p>
+    <p>If the <a class="underline hover:text-paper" href="https://podcasts.apple.com/ca/podcast/episode-21-the-boys-are-back-from-expo-expo-recap-and-more/id6787311045?i=1000802100622">Toronto Expo recap from Caffeine and Cardboard</a> makes you want to go dig through some boxes in person, check the <a class="underline hover:text-paper" href="https://sportscardsnearme.ca/shows/">Canadian card show calendar</a>. And if you’ve never been, here’s <a class="underline hover:text-paper" href="https://sportscardsnearme.ca/guides/your-first-card-show/">what to expect at your first card show</a>.</p>
+  </article>
+</Base>
