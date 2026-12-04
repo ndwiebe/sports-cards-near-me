@@ -8,6 +8,11 @@ export interface GuideMeta {
 
 export const GUIDES: GuideMeta[] = [
   {
+    slug: 'hockey-card-podcasts',
+    title: "6 Hockey Card Podcasts Worth Listening To (and Where to Start)",
+    dek: "Six hockey card podcasts, with one starter episode for each and what makes it a good first listen.",
+  },
+  {
     slug: 'card-shows-this-weekend-canada',
     title: "Card Shows This Weekend in Canada: How to Find One (and Check It's Still On)",
     dek: 'How to find sports card shows happening this weekend anywhere in Canada, what the names mean, and the one check to run before you drive.',
