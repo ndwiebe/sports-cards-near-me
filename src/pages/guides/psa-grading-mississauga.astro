@@ -25,7 +25,7 @@ const title = 'PSA Grading Drop-Off in Mississauga, Ontario';
 const description =
   "What PSA Canada's Mississauga receiving centre actually is: address, hours, and how in-person drop-off works — verified against psacard.com, not guessed at.";
 
-const capsule = `PSA's Canadian receiving centre is at ${psaLocation.address}, open Monday to Thursday 10am–6pm and Friday 10am–7pm. Collectors build their submission online first, then bring their cards in person with the digital confirmation — it routes through a bundled customs arrangement instead of taxing each shipment individually.`;
+const capsule = `PSA's Canadian receiving centre is at ${psaLocation.address}, open Monday to Thursday 10am to 6pm and Friday 10am to 7pm for in-person drop-off. Build your submission online first, then bring your cards with the digital confirmation. Mailing cards to the same address works too, and PSA says submissions through PSA Canada are duty free.`;
 
 const faqs: FaqItem[] = [
   {
@@ -71,7 +71,7 @@ const ld: Record<string, unknown> = {
   headline: title,
   description,
   datePublished: '2026-07-28',
-  dateModified: '2026-07-28',
+  dateModified: '2026-12-03',
   author: {
     '@type': 'Person',
     name: 'Nathan Wiebe',
@@ -89,13 +89,13 @@ const ld: Record<string, unknown> = {
   <nav class="mt-6 text-sm text-muted"><a href="/guides/" class="hover:text-paper">Guides</a> / {title}</nav>
   <h1 class="mt-3 text-5xl md:text-7xl">PSA Grading Drop-Off in Mississauga</h1>
   <div class="refractor-rule mt-4 w-28"></div>
-  <Byline published="2026-07-28" modified="2026-07-28" />
+  <Byline published="2026-07-28" modified="2026-12-03" />
   <p class="mt-4 max-w-prose text-paper/85" data-answer-capsule>{capsule}</p>
 
   <div class="mt-10 max-w-prose space-y-6 text-paper/90">
     <p>
       This page is about one specific place: PSA's own Canadian receiving centre in Mississauga, Ontario, where
-      collectors can drop cards off in person instead of shipping them. If you're still deciding how to submit at
+      collectors can drop cards off in person or mail them in. If you're still deciding how to submit at
       all — direct to PSA, through a local shop, or as part of a group submission — our{' '}
       <a href="/guides/psa-grading-submissions-canada/" class="text-prizm">PSA submission guide</a> covers all three
       routes. This one is just about what the Mississauga location is, where it is, and how in-person drop-off there
@@ -104,21 +104,18 @@ const ld: Record<string, unknown> = {
 
     <h2 class="text-3xl">Why PSA Opened a Canadian Office</h2>
     <p>
-      For years, grading from Canada meant shipping cards across the border to PSA's operations in the U.S. and back
-      — two international crossings, customs paperwork, cross-border shipping costs, and exposure to duties and
-      tariffs along the way. PSA opened the Mississauga facility to take that friction out of the process for
-      Canadian collectors: submissions routed through PSA Canada move under a bundled customs arrangement instead of
-      being taxed individually, so collectors avoid the extra tariffs and international shipping costs that direct
-      cross-border submissions carry. It's a genuinely different experience than mailing cards to California, not
-      just a marketing location.
+      Before PSA Canada, grading from Canada meant sending cards to PSA's U.S. facilities. In April 2025, PSA paused
+      direct submissions to those facilities from customers outside the United States, citing U.S. tariffs. The
+      Canadian Press reported that people sending cards across the border were hit with fees on both legs of the trip.
+      PSA Canada launched on October 20, 2025. PSA says submissions through PSA Canada are duty free, and the
+      Canadian Press reported that PSA moves cards across the border under one import bond, so you don't deal with
+      customs yourself. You can mail your cards to Mississauga or bring them in.
     </p>
 
     <h2 class="text-3xl">The Address</h2>
     <p>
       PSA Canada's receiving centre is at <strong>{psaLocation.address}</strong>, according to PSA's own site and
-      matching our directory listing for the location. It sits near Toronto Pearson Airport, which is deliberate —
-      PSA has noted the location makes it easy for collectors flying in from elsewhere in the country to drop off or
-      pick up in person. Get{' '}
+      matching our directory listing for the location. It sits near Toronto Pearson Airport. Get{' '}
       <a href={directionsUrl} target="_blank" rel="noopener" class="text-prizm">directions from Google Maps</a>, or
       see the{' '}
       <a href={storePageUrl} class="text-prizm">full listing in our directory</a>.
@@ -185,8 +182,8 @@ const ld: Record<string, unknown> = {
 
     <h2 class="text-3xl">Other Ways to Submit From Canada</h2>
     <p>
-      Mississauga drop-off is one route, not the only one. Plenty of Canadian collectors still ship directly to PSA,
-      and a number of local shops handle submissions on a collector's behalf. Our{' '}
+      Mississauga drop-off is one route, not the only one. You can also mail your cards to PSA Canada
+      without visiting, and a number of local shops handle submissions on a collector's behalf. Our{' '}
       <a href="/guides/psa-grading-submissions-canada/" class="text-prizm">PSA submission guide</a> walks through
       all three, including which one tends to fit which kind of collector. And if you're still deciding whether a
       specific card is worth grading at all before you submit anything, our{' '}

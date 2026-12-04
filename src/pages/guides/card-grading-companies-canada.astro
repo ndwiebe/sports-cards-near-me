@@ -77,17 +77,17 @@ const faqs: FaqItem[] = [
   {
     question: 'How much does card grading cost in Canada?',
     answer:
-      "It depends entirely on the grader and the tier of service you pick — faster turnaround always costs more, and the major US graders price in US dollars, so the exchange rate is part of the real cost. Overtime Grading and TGA post CAD pricing directly on their sites; PSA, SGC, CGC, and Beckett publish USD pricing on their own pages. We link every grader's current pricing page below rather than guessing at a number that could be stale by the time you read this.",
+      "It depends entirely on the grader and the tier of service you pick. Faster turnaround always costs more, and several of the major US graders price in US dollars, so the exchange rate can be part of the real cost. Overtime Grading and TGA post CAD pricing directly on their sites; SGC, CGC, and Beckett publish USD pricing on their own pages. Check which currency PSA shows, since PSA now has a Canadian site. We link every grader's current pricing page below rather than guessing at a number that could be stale by the time you read this.",
   },
   {
     question: 'Is PSA or SGC better for Canadian collectors?',
     answer:
-      'Both are reputable US-based graders that Canadians submit to regularly, and both require a cross-border shipment. PSA is the more widely recognized name and tends to carry the strongest resale premium on modern star and rookie cards; SGC has a long history with vintage cards and a devoted following among vintage collectors. Neither is objectively "better" — the right pick depends on the card and what buyers of that specific card tend to pay more for.',
+      'Both are reputable US-based graders that Canadians submit to regularly. SGC submissions cross the border, while PSA takes submissions at PSA Canada in Mississauga, by mail or in person. PSA is the more widely recognized name and tends to carry the strongest resale premium on modern star and rookie cards; SGC has a long history with vintage cards and a devoted following among vintage collectors. Neither is objectively "better". The right pick depends on the card and what buyers of that specific card tend to pay more for.',
   },
   {
     question: 'Do I pay customs or duties shipping cards to a US grader?',
     answer:
-      "Potentially, yes. PSA, SGC, CGC, and Beckett/BGS all grade out of US facilities, so a mailed submission crosses the border twice and can be subject to customs review, duties, or delays either way. PSA's Mississauga receiving centre routes submissions through a bundled customs arrangement that avoids taxing each shipment individually — see our guide to that location for details. SGC, CGC, and Beckett don't currently operate a Canadian receiving centre, so submissions to them ship directly across the border.",
+      "Potentially, yes, with SGC, CGC, and Beckett/BGS. They grade out of US facilities and don't currently operate a Canadian receiving centre, so a mailed submission crosses the border twice and can be subject to customs review, duties, or delays either way. PSA is different. PSA says submissions through PSA Canada are duty free, and the Canadian Press reported that PSA moves cards across the border under one import bond. PSA's Canadian FAQ still says you're responsible for duty or tax on shipments you send, so read PSA's current terms before you mail anything. Our guide to the Mississauga location has the details.",
     link: { href: '/guides/psa-grading-mississauga/', label: 'PSA grading drop-off in Mississauga' },
   },
   {
@@ -115,7 +115,7 @@ const ld: Record<string, unknown> = {
   headline: title,
   description,
   datePublished: '2026-07-28',
-  dateModified: '2026-07-28',
+  dateModified: '2026-12-03',
   author: {
     '@type': 'Person',
     name: 'Nathan Wiebe',
@@ -133,14 +133,14 @@ const ld: Record<string, unknown> = {
   <nav class="mt-6 text-sm text-muted"><a href="/guides/" class="hover:text-paper">Guides</a> / {title}</nav>
   <h1 class="mt-3 text-5xl md:text-7xl">Card Grading Companies in Canada, Compared</h1>
   <div class="refractor-rule mt-4 w-28"></div>
-  <Byline published="2026-07-28" modified="2026-07-28" />
+  <Byline published="2026-07-28" modified="2026-12-03" />
   <p class="mt-4 max-w-prose text-paper/85" data-answer-capsule>{capsule}</p>
 
   <div class="mt-10 max-w-prose space-y-6 text-paper/90">
     <p class="text-lg">
       There's no single best card grading company for Canadians — the right one depends on the card. PSA carries the
-      strongest resale premium for modern star cards and now has a Mississauga receiving centre that skips some
-      cross-border friction. SGC and CGC are well-regarded alternatives, especially for vintage. Canadian graders
+      strongest resale premium for modern star cards and now has a Mississauga receiving centre that takes
+      submissions by mail or in person. SGC and CGC are well-regarded alternatives, especially for vintage. Canadian graders
       like Overtime Grading, TGA, KSA, and HOF Grading avoid the US border trip entirely, which suits lower-value or
       bulk submissions where cost and turnaround matter more than resale-market recognition.
     </p>
@@ -163,9 +163,9 @@ const ld: Record<string, unknown> = {
     <p>
       Four major graders dominate the hobby: <strong>PSA</strong> (Professional Sports Authenticator),{' '}
       <strong>SGC</strong>, <strong>CGC</strong> (Certified Guaranty Company), and <strong>Beckett Grading
-      Services</strong>, often called BGS. All four are US companies with no Canadian grading facility — PSA is the
-      exception in that it opened a Canadian <em>receiving centre</em> in Mississauga, Ontario, but the actual
-      grading still happens at PSA's US operations. None of SGC, CGC, or Beckett currently publish a Canadian
+      Services</strong>, often called BGS. All four are US companies. PSA is the
+      exception in that it opened a Canadian <em>receiving centre</em> in Mississauga, Ontario, where you can mail
+      cards or drop them off in person. None of SGC, CGC, or Beckett currently publish a Canadian
       receiving location on their own sites.
     </p>
     <p>
@@ -273,7 +273,7 @@ const ld: Record<string, unknown> = {
 
     <h2 class="text-3xl">Is PSA or SGC Better for Canadian Collectors?</h2>
     <p>
-      Both are reputable, both are US-based, and both mean a cross-border shipment either way. PSA is the more
+      Both are reputable and both are US-based, though PSA takes Canadian submissions at PSA Canada in Mississauga while SGC submissions cross the border. PSA is the more
       widely recognized name in the hobby and tends to carry the strongest resale premium on modern star and rookie
       cards — buyers pay more, on average, for a PSA-graded copy of the same card versus an equivalent grade from
       another company. SGC has a long history and a loyal following specifically among vintage collectors, where its
@@ -283,11 +283,12 @@ const ld: Record<string, unknown> = {
 
     <h2 class="text-3xl">Do I Pay Customs Shipping Cards to a US Grader?</h2>
     <p>
-      Potentially, yes — SGC, CGC, and Beckett all grade exclusively at US facilities, so a mailed submission from
-      Canada crosses the border twice, with the customs paperwork, duty exposure, and cross-border shipping cost
-      that implies. PSA is the one exception: its Mississauga, Ontario receiving centre routes Canadian submissions
-      through a bundled customs arrangement instead of taxing each shipment individually, which is a genuinely
-      different experience than mailing cards straight to the US. Our{' '}
+      Potentially, yes, with SGC, CGC, and Beckett. They all grade exclusively at US facilities, so a mailed
+      submission from Canada crosses the border twice, with the customs paperwork, duty exposure, and cross-border
+      shipping cost that implies. PSA is the one exception. PSA says submissions through its Mississauga, Ontario
+      receiving centre are duty free, and the Canadian Press reported that PSA moves cards across the border under
+      one import bond. PSA's Canadian FAQ still says you're responsible for duty or tax on shipments you send, so
+      read PSA's current terms before you mail anything. Our{' '}
       <a href="/guides/psa-grading-mississauga/" class="text-prizm">guide to that location</a> covers the address,
       hours, and how in-person drop-off works. The four Canadian graders below skip this question entirely — nothing
       leaves the country.
@@ -379,8 +380,8 @@ const ld: Record<string, unknown> = {
     <h2 class="text-3xl">Which Grader Fits Which Situation</h2>
     <p>
       If you're grading a modern star or rookie card and resale value depends on maximum brand recognition, PSA is
-      the name buyers pay the most for — worth the border trip, and Mississauga now shortens that trip for
-      Canadians. If vintage is your focus and the card's era matters more than the grading brand, SGC's long
+      the name buyers pay the most for, and PSA Canada in Mississauga takes submissions by mail or in person.
+      If vintage is your focus and the card's era matters more than the grading brand, SGC's long
       vintage-collector following makes it a reasonable alternative worth pricing out alongside PSA. If you're
       grading a stack of modern bulk or lower-value cards where a resale premium wouldn't cover the extra cost and
       hassle of a US grader, one of the Canadian options — Overtime Grading, TGA, or KSA's bulk tiers — usually
