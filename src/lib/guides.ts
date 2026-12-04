@@ -35,7 +35,7 @@ export const GUIDES: GuideMeta[] = [
   {
     slug: 'psa-grading-submissions-canada',
     title: 'PSA Grading for Canadian Collectors',
-    dek: 'What grading actually means, why the border adds a step, and the three ways Canadians get cards into PSA slabs.',
+    dek: 'What grading actually means, how PSA Canada changed things, and the three ways Canadians get cards into PSA slabs.',
     cover: 'guide-psa-submissions',
   },
   {
