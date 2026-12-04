@@ -16,6 +16,7 @@ import type { ShowRecord } from '../../../lib/shows';
 import { isUpcoming, parseLocalDate, showsInProvince, provinceShowsPath, isRecommendedShow } from '../../../lib/shows';
 import { nearestCities, nearestStoresToCity, nearestStoresToCityWithDistance } from '../../../lib/nearby';
 import { relatedGuidesForCity } from '../../../lib/related-guides';
+import { metroAreaStores } from '../../../lib/metros';
 
 const THIN_CITY_SHOP_COUNT = 1;
 const NEARBY_SHOP_LIMIT = 5;
@@ -74,9 +75,13 @@ const nearbyCities = nearestCities(stores, province.code, cityGroup.citySlug).fi
 // bar, and 42 because the only shop that did was confirmed TCG-only (the
 // 2026-09-04 tiering). Those 42 previously carried a claim and now carry none.
 const crownless = !noneOpen && topRated === undefined;
+// Metro cities (six of them) also list shops in the surrounding towns. Computed first so
+// the "Nearby shops" block below can skip anything already shown in that section.
+const areaStores = metroAreaStores(stores, province.code, cityGroup.citySlug);
+const areaSlugs = new Set(areaStores.map(({ store }) => store.slug));
 const nearbyStores = cityGroup.stores.length === THIN_CITY_SHOP_COUNT || noneOpen || crownless
   ? nearestStoresToCity([...stores, ...(closedStoresJson as Store[])], province.code, cityGroup.citySlug, { limit: NEARBY_SHOP_LIMIT })
-      .filter((s) => s.status === undefined)
+      .filter((s) => s.status === undefined && !areaSlugs.has(s.slug))
   : [];
 
 // What replaces the ranking claim on a crownless page: the nearest shop that IS
@@ -212,6 +217,25 @@ const pageDescription = cityDescription(cityGroup.city, province.name, cityGroup
       <MapIsland stores={cityGroup.stores} extra={resellerPins} mode="city" height="560px" />
     </div>
   </div>
+
+  {areaStores.length > 0 && (
+    <section class="mt-12" data-metro-area>
+      <h2 class="text-3xl">Also in the {cityGroup.city} area</h2>
+      <p class="mt-2 max-w-prose text-sm text-muted">
+        These shops are in towns around {cityGroup.city}. Each one is listed with its own town and how far it is.
+      </p>
+      <ul role="list" class="mt-6 grid gap-3 sm:grid-cols-2">
+        {areaStores.map(({ store, km }) => (
+          <li>
+            <a href={`/store/${store.slug}/`} data-metro-area-shop={store.slug} class="block rounded-xl border border-bord bg-panel p-4 hover:border-prizm">
+              <span class="font-semibold">{store.name}</span>
+              <span class="block text-sm text-muted">{store.city}, {store.province} · {Math.round(km)} km away</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {nearbyStores.length > 0 && (
     <section class="mt-12">
