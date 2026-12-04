@@ -25,6 +25,9 @@ const NEARBY_RANKED_SEARCH_LIMIT = 40;
 // Metro pages (Toronto lists 81 shops) show this many area shops up front; the rest sit
 // in a native <details> so every shop link stays in the HTML but the phone page stays short.
 const METRO_AREA_INITIAL_LIMIT = 12;
+// A button that reveals one or four more shops is worse than just showing them, so the
+// cap only applies once the list is well past the limit (Toronto and Montreal today).
+const METRO_AREA_CAP_SLACK = 8;
 
 // Paths come from open AND closed shops. 11 cities had their only shop marked closed
 // on 2026-08-28; building paths from stores.json alone silently deleted 11 city pages
@@ -81,8 +84,9 @@ const crownless = !noneOpen && topRated === undefined;
 // Metro cities (six of them) also list shops in the surrounding towns. Computed first so
 // the "Nearby shops" block below can skip anything already shown in that section.
 const areaStores = metroAreaStores(stores, province.code, cityGroup.citySlug);
-const areaFirst = areaStores.slice(0, METRO_AREA_INITIAL_LIMIT);
-const areaRest = areaStores.slice(METRO_AREA_INITIAL_LIMIT);
+const areaCapped = areaStores.length > METRO_AREA_INITIAL_LIMIT + METRO_AREA_CAP_SLACK;
+const areaFirst = areaCapped ? areaStores.slice(0, METRO_AREA_INITIAL_LIMIT) : areaStores;
+const areaRest = areaCapped ? areaStores.slice(METRO_AREA_INITIAL_LIMIT) : [];
 const areaSlugs = new Set(areaStores.map(({ store }) => store.slug));
 const nearbyStores = cityGroup.stores.length === THIN_CITY_SHOP_COUNT || noneOpen || crownless
   ? nearestStoresToCity([...stores, ...(closedStoresJson as Store[])], province.code, cityGroup.citySlug, { limit: NEARBY_SHOP_LIMIT })
