@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import storesJson from '../../src/data/stores.json';
-import { METROS, metroAreaStores } from '../../src/lib/metros';
+import { METROS, metroAreaResellers, metroAreaStores } from '../../src/lib/metros';
+import type { ResellerRecord } from '../../src/lib/resellers';
 import type { Store } from '../../src/lib/types';
 
 const stores = storesJson as Store[];
@@ -69,5 +70,38 @@ describe('metroAreaStores', () => {
   it('Edmonton includes Gibbons and Calgary leaves Okotoks out', () => {
     expect(metroAreaStores(stores, 'AB', 'edmonton').some((a) => a.store.citySlug === 'gibbons')).toBe(true);
     expect(metroAreaStores(stores, 'AB', 'calgary').some((a) => a.store.citySlug === 'okotoks')).toBe(false);
+  });
+});
+
+const reseller = (name: string, city: string, province: ResellerRecord['province']): ResellerRecord => ({
+  slug: `${name}-${city}`.toLowerCase().replace(/\s+/g, '-'),
+  name,
+  city,
+  citySlug: city.toLowerCase().replace(/\s+/g, '-'),
+  province,
+  specialties: [],
+});
+
+describe('metroAreaResellers', () => {
+  const all = [
+    reseller('Zed Cards', 'Sherwood Park', 'AB'),
+    reseller('Home Cards', 'Edmonton', 'AB'),
+    reseller('Far Cards', 'Red Deer', 'AB'),
+    reseller('Wrong Province', 'Sherwood Park', 'ON'),
+  ];
+
+  it('returns resellers in the metro\'s member towns, by name, leaving out the city itself', () => {
+    expect(metroAreaResellers(all, 'AB', 'edmonton').map((r) => r.name)).toEqual(['Zed Cards']);
+  });
+
+  it('matches member towns by citySlug and province together', () => {
+    const withStAlbert = [reseller('Alpha Cards', 'St Albert', 'AB'), ...all]; // slugifies to st-albert
+    expect(metroAreaResellers(withStAlbert, 'AB', 'edmonton').map((r) => r.name)).toEqual(['Alpha Cards', 'Zed Cards']);
+    expect(metroAreaResellers(all, 'ON', 'toronto')).toEqual([]);
+  });
+
+  it('returns nothing for a city that is not a metro, including a member town', () => {
+    expect(metroAreaResellers(all, 'AB', 'red-deer')).toEqual([]);
+    expect(metroAreaResellers(all, 'AB', 'sherwood-park')).toEqual([]);
   });
 });

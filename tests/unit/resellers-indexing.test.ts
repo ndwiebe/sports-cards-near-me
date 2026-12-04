@@ -18,8 +18,9 @@ describe('reseller page indexing', () => {
     expect(resellersTooThinToIndex(50)).toBe(false);
   });
 
-  it('matches the live data — today the network is empty', () => {
-    expect((resellersJson as unknown[]).length).toBe(0);
+  it('matches the live data — the network is still below the indexing threshold', () => {
+    // Was `length === 0` until the first reseller (Slab Savvy CPA) was published 2026-12-04.
+    expect((resellersJson as unknown[]).length).toBeLessThan(MIN_RESELLERS_TO_INDEX);
     expect(resellersTooThinToIndex((resellersJson as unknown[]).length)).toBe(true);
   });
 

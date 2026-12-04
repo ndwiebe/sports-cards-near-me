@@ -1,5 +1,6 @@
 {
   "_comment": "URLs that were once published and no longer exist, mapped to where they should send people. Slugs are derived from name+city and get reassigned by renames, city corrections, and duplicate removals -- every entry here is a URL Google may have indexed. RENAMED shops point at the same business's current page. REMOVED businesses point at their city page, never at a different shop: a dead shop's URL must not hand its traffic to a competitor. Sources: git history of stores.json, mined 2026-08-07 after a live 404 (West's, screenshot from Nathan). Add a row here whenever a sheet edit changes or removes a published slug.",
+  "/store/slab-savvy-cpa-sherwood-park/": "/resellers/slab-savvy-cpa-sherwood-park/",
   "/store/capital-city-cards-collectibles-beaumont/": "/store/capital-city-cards-collectibles-edmonton/",
   "/store/common-box-games-beaumont/": "/store/common-box-games-edmonton/",
   "/store/taps-games-beaumont/": "/store/taps-games-edmonton/",
