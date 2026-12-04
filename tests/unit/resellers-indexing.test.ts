@@ -18,10 +18,10 @@ describe('reseller page indexing', () => {
     expect(resellersTooThinToIndex(50)).toBe(false);
   });
 
-  it('matches the live data — the network is still below the indexing threshold', () => {
-    // Was `length === 0` until the first reseller (Slab Savvy CPA) was published 2026-12-04.
-    expect((resellersJson as unknown[]).length).toBeLessThan(MIN_RESELLERS_TO_INDEX);
-    expect(resellersTooThinToIndex((resellersJson as unknown[]).length)).toBe(true);
+  it('the flag agrees with whatever count the live data has (0, 1 or many)', () => {
+    // Never pin the count itself: the sheet's reseller list changes on its own schedule.
+    const count = (resellersJson as unknown[]).length;
+    expect(resellersTooThinToIndex(count)).toBe(count < MIN_RESELLERS_TO_INDEX);
   });
 
   it('both pages ask Base for a conditional noindex, never a hardcoded one', () => {
