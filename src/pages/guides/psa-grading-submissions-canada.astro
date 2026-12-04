@@ -27,31 +27,31 @@ const description =
 const pagePath = '/guides/psa-grading-submissions-canada/';
 
 const capsule =
-  "Canadians grading with PSA have three routes: submit directly online and ship to PSA yourself, drop cards at a local shop that handles the submission for you, or join a group submission that splits shipping and customs cost across several collectors. PSA also runs a Mississauga, Ontario receiving centre for in-person drop-off, which skips mailing cards across the border entirely.";
+  "Canadians have three ways to get cards graded by PSA. Submit to PSA Canada yourself, by mail or in person at its Mississauga, Ontario receiving centre. Drop the cards at a local shop that submits for you. Or join a group submission. PSA says submissions through PSA Canada are duty free.";
 
 const faqs: FaqItem[] = [
   {
     question: 'What are the three ways Canadians submit cards to PSA?',
     answer:
-      'Submitting directly online and shipping to PSA yourself, dropping cards off at a local shop that handles the submission on your behalf, and joining a group submission that shares shipping and customs cost across several collectors.',
+      'Submit to PSA Canada yourself, by mail or in person in Mississauga. Drop the cards at a local shop that submits for you. Or join a group submission that splits shipping across several collectors.',
   },
   {
     question: 'Can I drop cards off at PSA in person from Canada?',
     answer:
-      "Yes — PSA operates a Canadian receiving centre in Mississauga, Ontario, where collectors build their submission online first and then bring the cards in person, skipping the mailed cross-border shipment entirely.",
+      "Yes. PSA Canada's receiving centre is at 5560 Explorer Drive, Unit 101, Mississauga, Ontario. Build your submission online first, then bring the cards and show the QR code from your order confirmation. Mailing to that address works too, and PSA says submissions through PSA Canada are duty free.",
     link: { href: '/guides/psa-grading-mississauga/', label: 'Address, hours, and how drop-off works' },
   },
   {
     question: 'How much does PSA grading cost from Canada?',
     answer:
-      "We're not printing a number here, since PSA's fees depend on the service tier, the card's declared value, and membership status, and all of it changes over time. Check PSA's own pricing page for the current tiers before you submit.",
+      "We're not printing a number here, since PSA's fee depends on the service level, the card's maximum insured value, and whether you're a Collectors Club member, and all of it changes over time. Check PSA's own pricing page for the current tiers before you submit.",
     link: { href: 'https://www.psacard.com/pricing', label: "PSA's official pricing page" },
   },
   {
     question: 'Do any Canadian shops handle PSA submissions for you?',
     answer:
       gradingStoreCount > 0
-        ? `Yes — ${gradingStoreCount} ${gradingStoreCount === 1 ? 'shop' : 'shops'} in our directory ${gradingStoreCount === 1 ? 'lists' : 'list'} grading services among what they offer, meaning they'll typically handle a PSA submission on your behalf.`
+        ? `Yes. As of December 3, 2026, ${gradingStoreCount} ${gradingStoreCount === 1 ? 'listing' : 'listings'} in our directory ${gradingStoreCount === 1 ? 'lists' : 'list'} grading services. One of them is PSA Canada itself. The listings don't say which grader a shop uses, so ask before you drop cards off.`
         : "None of the shops in our directory currently list grading services as a confirmed offering. That's a gap in what we've verified rather than proof no shop does it — it's worth asking your local shop directly.",
   },
 ];
@@ -70,7 +70,7 @@ const ld: Record<string, unknown> = {
   description,
   image: new URL('/images/guide-psa-submissions.webp', Astro.site).href,
   datePublished: '2026-07-11',
-  dateModified: '2026-07-11',
+  dateModified: '2026-12-03',
   author: {
     '@type': 'Person',
     name: 'Nathan Wiebe',
@@ -100,7 +100,7 @@ const ld: Record<string, unknown> = {
       <nav class="text-sm text-muted"><a href="/guides/" class="hover:text-paper">Guides</a> / {title}</nav>
       <h1 class="mt-3 text-5xl md:text-7xl">{title}</h1>
       <div class="refractor-rule mt-4 w-28"></div>
-  <Byline published="2026-07-11" modified="2026-07-11" />
+  <Byline published="2026-07-11" modified="2026-12-03" />
     </div>
   </section>
 
@@ -111,17 +111,15 @@ const ld: Record<string, unknown> = {
       A graded card is one that's been examined by a third-party company, checked for corners, centering, edges, and
       surface, then sealed in a hard plastic slab with a number on the label. PSA, short for Professional Sports
       Authenticator, is the name most collectors know best, and a strong PSA grade can genuinely change what a card
-      is worth to a buyer. Submitting from Canada works the same way in principle as submitting from anywhere else —
-      you're still sending PSA your cards and getting them back in slabs — but the border adds a few real wrinkles.
-      This guide covers what grading actually is, why Canadians run into extra friction, and the three routes
-      collectors here actually use to get cards graded.
+      is worth to a buyer. In 2025, tariffs put fees on both legs of a trip to PSA's U.S. facilities, so mailing cards to California
+      became a bad deal. PSA Canada went live on October 20, 2025, and it changed the routes. Here's how they look now.
     </p>
 
     <h2 class="text-3xl">What Grading Actually Means</h2>
     <p>
-      When PSA grades a card, a grader looks it over under controlled lighting and assigns a number from 1 to 10
-      based on how close to perfect the card is: centering, corner sharpness, edge wear, and surface condition all
-      factor in. The card goes into a tamper-evident holder with the grade printed on the label, along with a
+      PSA grades each card from 1 to 10, with 10 the best. PSA says at least two graders examine every card, and
+      they must agree on the grade. A PSA 10 needs four perfectly sharp corners, sharp focus, full original gloss and
+      no staining, with centering within about 55/45 on the front. The card goes into a tamper-evident holder with the grade printed on the label, along with a
       certification number anyone can look up. That certainty is what buyers are paying for — an ungraded card — a
       &quot;raw&quot; card, in collector speak — has whatever condition buyer and seller agree it has, but a PSA 9 is
       a PSA 9 no matter who's holding it. Not every
@@ -129,41 +127,33 @@ const ld: Record<string, unknown> = {
       certain bar, but for the right card, grading can unlock value a raw copy simply can't reach.
     </p>
 
-    <h2 class="text-3xl">Why Grading From Canada Takes Extra Planning</h2>
+    <h2 class="text-3xl">What Changed for Canadians in 2025</h2>
     <p>
-      PSA's grading operations are based in the United States, so every Canadian submission crosses the border
-      twice — once on the way down, once on the way back. That creates a few things collectors submitting from
-      inside the U.S. don't have to think about nearly as much:
+      PSA is based in California. In April 2025 it paused direct submissions to its U.S. facilities from customers
+      outside the United States, Canadians included. PSA Canada came next. Its Mississauga receiving centre takes
+      cards by mail or in person, and PSA says submissions through it are duty free. The Canadian Press reported that
+      PSA moves cards that need grading across the border under one import bond, so you don't deal with customs
+      yourself.
     </p>
-    <ul role="list" class="list-disc space-y-2 pl-5">
-      <li>Customs paperwork needs to be filled out honestly and clearly, and cross-border parcels can occasionally get held for review.</li>
-      <li>PSA bills its fees in U.S. dollars, so the exchange rate is part of your real cost, not just the sticker price.</li>
-      <li>A box of cards worth submitting is worth insuring, and cross-border shipping with tracking and insurance costs more than a domestic parcel does.</li>
-      <li>Both the outbound and return legs simply take longer than a domestic shipment would, on top of PSA's own turnaround time once your cards arrive.</li>
-    </ul>
     <p>
-      None of this makes grading from Canada impractical — plenty of Canadian collectors do it regularly — it just
-      means the planning starts before you print a shipping label.
+      You still pay for shipping. PSA says you're responsible for shipping both ways when you mail cards in, and you
+      can pick graded cards up in Mississauga instead, card by card. PSA's October 2026 announcement of its Value
+      service level gave a price in Canadian dollars, so check which currency a PSA price is in before you compare.
     </p>
 
-    <h2 class="text-3xl">Route 1 — Submit Directly to PSA Yourself</h2>
+    <h2 class="text-3xl">Route 1: Submit to PSA Canada Yourself</h2>
     <p>
-      The most straightforward route is creating a PSA account, building your submission online, and shipping your
-      cards to PSA yourself. You're in full control of packing, insurance, and the declared value on your customs
-      form, and you deal with PSA's customer service directly if anything comes up. The tradeoff is that you're also
-      the one handling cross-border shipping and customs paperwork, and you're paying full retail on shipping and
-      insurance instead of sharing it with anyone else. This route tends to suit collectors who submit often enough
-      to have a system down, or who have a small number of higher-value cards where direct control over every step
-      matters.
+      Build the submission online, then mail the box to PSA Canada in Mississauga or bring it in. You deal with PSA's
+      customer service yourself, and graded cards come back by mail, or you can pick them up in Mississauga, card by
+      card. This route fits collectors who submit often. It also fits a few cards you don't want anyone else handling.
     </p>
 
     <h2 class="text-3xl">Route 2 — Drop Off at a Local Shop</h2>
     <p>
-      A number of Canadian card shops offer grading services of their own: they'll take your cards in person, handle
-      the submission and cross-border shipping on your behalf, and hand you your slabs when they arrive. Because the
-      shop is submitting regularly, it's usually current on PSA's submission process and any customs quirks, which
-      takes that entire piece off your plate. In our directory, shops that list grading services among what they
-      offer include{' '}
+      A number of Canadian card shops offer grading services. You hand over the cards, they send in the submission,
+      and you get slabs back. Some say on their own sites that they use PSA: 306 Sports Cards in Saskatoon,
+      Saskatchewan does, and 401 Games has a PSA submission form on its grading page. In our directory, shops that
+      list grading services among what they offer include{' '}
       {gradingStores.map((s, i) => (
         <span>
           <a href={`/store/${s.slug}/`} class="text-prizm">{s.name}</a> in{' '}
@@ -171,18 +161,17 @@ const ld: Record<string, unknown> = {
           {i < gradingStores.length - 1 ? (i === gradingStores.length - 2 ? ', and ' : ', ') : '.'}
         </span>
       ))}
-      {' '}If you're near one, it's worth a call to ask about their current process and whatever they charge on top
-      of PSA's own fees.
+      {' '}Our listings say card grading, not which grader, so ask which company the shop sends to, how often it sends
+      batches, and what it charges on top of PSA's fee.
     </p>
 
     <h2 class="text-3xl">Route 3 — Group Submissions</h2>
     <p>
-      Some shops and local collector communities organize group submissions: a batch of cards from several
-      collectors shipped to PSA together under one combined submission. Because shipping, insurance, and customs
-      paperwork are shared across the whole group instead of paid in full by one person, group submissions can
-      meaningfully cut the per-card cost of grading, especially for cards that wouldn't be worth submitting solo. If
-      that interests you, ask your local shop whether they run them, or watch for community-organized submission
-      windows — they're usually announced with a deadline for dropping cards off before the batch ships.
+      Some shops and collector groups run group submissions, and PSA's dealer directory lists group submissions as a
+      specialty for at least one dealer. PSA Canada prices return shipping by number of items and insured value, so
+      ask whoever organizes the batch how shipping and fees get split. Ask your local shop whether it runs batches.
+      401 Games, for one, posts a weekly PSA cutoff on its grading policy page (it says the cutoff is subject to
+      change).
     </p>
 
     <CrossLinkCallout
@@ -193,9 +182,9 @@ const ld: Record<string, unknown> = {
 
     <h2 class="text-3xl">What Grading Actually Costs</h2>
     <p>
-      We're not going to quote you a number here, and that's on purpose. PSA's pricing depends on the service tier
-      you choose, since faster turnaround costs more, the declared value of your card, and membership status, and
-      all of it changes over time. Rather than print a price that's wrong six months from now, go straight to{' '}
+      We're not going to quote you a number here, and that's on purpose. PSA's fee depends on the service level you
+      pick, the maximum insured value of the card, and whether you're a Collectors Club member. Faster tiers cost
+      more. It all changes, so read PSA's page the day you submit. Rather than print a price that's wrong six months from now, go straight to{' '}
       <a href="https://www.psacard.com/pricing" target="_blank" rel="noopener" class="text-prizm">
         PSA's official pricing page
       </a>{' '}
@@ -205,25 +194,21 @@ const ld: Record<string, unknown> = {
 
     <h2 class="text-3xl">Getting Your Cards Ready</h2>
     <p>
-      However you submit, cards travel best in a soft penny sleeve inside a semi-rigid holder — never loose in a hard
-      plastic toploader that leaves room to shift and scuff a corner in transit, and never with tape touching the
-      card itself.
+      PSA wants a soft sleeve or mylar first, then a flexible holder like a Card Saver I. It says to avoid top loaders,
+      hard acrylics and screw-downs, and not to use tape. Thicker cards, like patch cards, can go in top loaders.
       Double-check PSA's current submission form for exactly what they need declared, and photograph your cards
       before they leave your hands, just in case you ever need to reference their condition later.
     </p>
 
     <h2 class="text-3xl">Which Route Fits You</h2>
     <p>
-      If you submit often, want full control, and don't mind handling cross-border shipping yourself, submitting
-      direct works well. If you'd rather hand the logistics to someone who does this regularly, a local shop that
-      offers grading services does that job for you. And if you've got a stack of lower-value cards that wouldn't be
-      worth grading solo, a group submission is worth asking about. Whichever route you pick, the fundamentals don't
-      change: check PSA's current pricing before you commit, pack your cards properly, and give the process the time
-      it actually takes.
+      If you submit often and want control, go direct to PSA Canada. If you'd rather hand it off, use a shop. Got
+      lower-value cards that don't justify a solo order? Ask about a group. Whichever you pick, read PSA's turnaround
+      estimate before you commit.
     </p>
 
     <p>
-      Submitting in person instead of by mail? PSA opened a Canadian receiving centre in Mississauga — see{' '}
+      Planning to drop cards off in person? PSA Canada's receiving centre is in Mississauga. See{' '}
       <a href="/guides/psa-grading-mississauga/" class="text-prizm">our guide to the drop-off process</a> for the
       address, hours, and what to bring. And if PSA isn't the only grader you're weighing, our{' '}
       <a href="/guides/card-grading-companies-canada/" class="text-prizm">comparison of PSA, SGC, CGC, and Beckett</a>{' '}
