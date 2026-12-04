@@ -60,6 +60,12 @@ describe('metroAreaStores', () => {
     expect(towns).toEqual(new Set(['QC::gatineau', 'ON::carleton-place']));
   });
 
+  it('never prints an implausible distance (bad coordinates are left out)', () => {
+    for (const m of METROS) {
+      for (const a of metroAreaStores(stores, m.province, m.citySlug)) expect(a.km).toBeLessThanOrEqual(100);
+    }
+  });
+
   it('Edmonton includes Gibbons and Calgary leaves Okotoks out', () => {
     expect(metroAreaStores(stores, 'AB', 'edmonton').some((a) => a.store.citySlug === 'gibbons')).toBe(true);
     expect(metroAreaStores(stores, 'AB', 'calgary').some((a) => a.store.citySlug === 'okotoks')).toBe(false);

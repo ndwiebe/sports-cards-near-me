@@ -97,6 +97,11 @@ export const METROS: MetroDefinition[] = [
   },
 ];
 
+/** No member town is this far from its metro city. A member-town shop measured
+ * beyond it has wrong coordinates in the sheet (a Brampton shop sat 1,018 km
+ * from Toronto on 2026-12-03), so it is left out instead of printing a false distance. */
+const MAX_PLAUSIBLE_KM = 100;
+
 /** Shops in a metro's surrounding towns, nearest first, each with its straight-line
  * distance in km from the metro city. Empty for any city that is not a metro.
  *
@@ -113,6 +118,6 @@ export function metroAreaStores(
   const members = new Set(metro.towns.map((t) => `${t.province}::${t.citySlug}`));
   return nearestStoresToCityWithDistance(all, province, citySlug, {
     limit: Number.POSITIVE_INFINITY,
-    maxKm: Number.POSITIVE_INFINITY,
+    maxKm: MAX_PLAUSIBLE_KM,
   }).filter(({ store }) => members.has(`${store.province}::${store.citySlug}`));
 }
