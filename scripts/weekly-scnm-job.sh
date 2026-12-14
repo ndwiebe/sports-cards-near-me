@@ -76,17 +76,83 @@ done
 # (scripts/refresh-shows.py already requires python3). Exits 124 on a
 # timeout, matching GNU timeout's convention, so callers can tell "timed out"
 # from "ran and failed" the same way either tool would report it.
+#
+# The command runs in its own process group and a timeout stops the whole
+# group. Killing only the direct child is not enough: for `npx tsx ...` that
+# child is npx, and the real node process underneath kept running. On
+# 2026-11-29 and 2026-12-13 the sheet-change engine went on writing rows to the
+# live sheet after this wrapper had already reported it as timed out.
+# SIGTERM first, then SIGKILL for anything still alive 10 s later.
 run_with_timeout() {  # secs cmd [args...]
   local secs="$1"
   shift
   python3 - "$secs" "$@" <<'PY'
-import subprocess, sys
+import os, signal, subprocess, sys, time
 secs = float(sys.argv[1])
 cmd = sys.argv[2:]
+proc = subprocess.Popen(cmd, start_new_session=True)
 try:
-    sys.exit(subprocess.run(cmd, timeout=secs).returncode)
+    sys.exit(proc.wait(timeout=secs))
 except subprocess.TimeoutExpired:
-    sys.exit(124)
+    pass
+def signal_group(sig):
+    """True while the group still has members. macOS answers EPERM (not
+    ESRCH) for a group whose only members are exited-but-unreaped processes,
+    so EPERM means "still winding down", not "access denied"."""
+    try:
+        os.killpg(proc.pid, sig)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+signal_group(signal.SIGTERM)
+# The direct child exiting doesn't mean its children did, so poll the whole
+# group (signal 0 = "does anyone in it still exist?") for up to 10 s, then
+# SIGKILL whatever is left.
+deadline = time.monotonic() + 10
+while time.monotonic() < deadline:
+    proc.poll()  # reap the direct child so it doesn't linger as a zombie
+    if not signal_group(0):
+        break
+    time.sleep(0.5)
+else:
+    signal_group(signal.SIGKILL)
+proc.wait()
+sys.exit(124)
+PY
+}
+
+# Counts change-log entries recorded as "applied" after line $1 of the
+# engine's change log. Read from the log, not the engine's printed summary,
+# because a timed-out or crashed run never prints the summary yet may already
+# have written rows to the sheet.
+change_log_lines() {
+  if [ -f docs/change-log/sheet-changes.jsonl ]; then
+    wc -l < docs/change-log/sheet-changes.jsonl | tr -d ' '
+  else
+    echo 0
+  fi
+}
+count_applied_since() {  # start_line
+  python3 - "$1" docs/change-log/sheet-changes.jsonl <<'PY'
+import json, sys
+start, path = int(sys.argv[1]), sys.argv[2]
+n = 0
+try:
+    with open(path) as f:
+        for i, line in enumerate(f):
+            if i < start or not line.strip():
+                continue
+            try:
+                if json.loads(line).get("action") == "applied":
+                    n += 1
+            except json.JSONDecodeError:
+                pass
+except OSError:
+    pass
+print(n)
 PY
 }
 
@@ -268,30 +334,46 @@ fi
 # (~/jarvis-memory/decisions/2026/2026-09-26-scnm-new-shows-auto-post.md):
 # the engine's `show-autopost` risk class is switched on unconditionally for
 # `--live`. Shop (Stores) changes are unaffected and still queue for review
-# until the trial lock ends. `ENGINE_APPLIED` is read back from the engine's
-# own summary line so the publish step below knows whether the live sheet
-# actually changed this run.
+# until the trial lock ends. `ENGINE_APPLIED` is counted from the engine's
+# own change log (count_applied_since) so the publish step below knows whether
+# the live sheet changed this run -- including a run that timed out or failed
+# partway, which may have written rows before it stopped.
+#
+# Time limit: 10 minutes. The engine waits a full minute whenever Google's
+# Sheets API says "too many requests" (RATE_LIMIT_WAIT_MS in
+# src/lib/google-sheets-client.ts), so a normal week of ~140 changes takes
+# about 2.5 minutes; the old 2-minute limit cut it off on 2026-11-29 and
+# 2026-12-13.
 # ---------------------------------------------------------------------------
 ENGINE_APPLIED=0
+ENGINE_TIMEOUT_SECS=600
 if [ -n "$CHANGES_JSON" ]; then
   if [ "$KEY_OK" = "1" ]; then
     if [ "$DRY_RUN" = "1" ]; then
       echo "engine dry run against the TEST COPY sheet ($TEST_SHEET_ID)..."
-      if SCNM_SHEET_KEY_FILE="$KEY_FILE" run_with_timeout 120 npx tsx scripts/sheet-change-engine.ts process "$CHANGES_JSON" --sheet-id "$TEST_SHEET_ID"; then
+      rc=0
+      SCNM_SHEET_KEY_FILE="$KEY_FILE" run_with_timeout "$ENGINE_TIMEOUT_SECS" npx tsx scripts/sheet-change-engine.ts process "$CHANGES_JSON" --sheet-id "$TEST_SHEET_ID" || rc=$?
+      if [ "$rc" -eq 0 ]; then
         append_status "engine" "ok" "dry run against the TEST COPY sheet, not the live one"
+      elif [ "$rc" -eq 124 ]; then
+        append_status "engine" "failing" "sheet-change-engine.ts did not finish inside 10 minutes against the TEST COPY sheet during a dry run and was stopped -- see the run log ($LOG)"
       else
-        append_status "engine" "failing" "sheet-change-engine.ts failed against the TEST COPY sheet during a dry run -- see the run log ($LOG)"
+        append_status "engine" "failing" "sheet-change-engine.ts failed (exit $rc) against the TEST COPY sheet during a dry run -- see the run log ($LOG)"
       fi
     else
       echo "engine LIVE run against the real sheet (review-all; show-autopost switched on for new/changed shows)..."
-      ENGINE_OUT="$(mktemp -t scnm-engine-out)"
-      if SCNM_SHEET_KEY_FILE="$KEY_FILE" SCNM_ALLOW_LIVE_SHEET=1 run_with_timeout 120 npx tsx scripts/sheet-change-engine.ts process "$CHANGES_JSON" --live | tee "$ENGINE_OUT"; then
+      LOG_START="$(change_log_lines)"
+      rc=0
+      SCNM_SHEET_KEY_FILE="$KEY_FILE" SCNM_ALLOW_LIVE_SHEET=1 run_with_timeout "$ENGINE_TIMEOUT_SECS" npx tsx scripts/sheet-change-engine.ts process "$CHANGES_JSON" --live || rc=$?
+      ENGINE_APPLIED="$(count_applied_since "$LOG_START")"
+      echo "engine exit $rc; $ENGINE_APPLIED change(s) recorded as applied in the change log this run"
+      if [ "$rc" -eq 0 ]; then
         append_status "engine" "ok"
-        ENGINE_APPLIED="$(grep -oE '^[0-9]+ applied' "$ENGINE_OUT" | tail -1 | grep -oE '^[0-9]+' || echo 0)"
+      elif [ "$rc" -eq 124 ]; then
+        append_status "engine" "failing" "sheet-change-engine.ts did not finish inside 10 minutes and was stopped partway. It had already applied $ENGINE_APPLIED change(s) to the live sheet (counted from its change log; each is listed above with its undo command). Changes it had not reached were not processed this week. See the run log ($LOG)."
       else
-        append_status "engine" "failing" "sheet-change-engine.ts failed against the live sheet -- see the run log ($LOG). The engine only ever writes inside its own guarded process() call, so a failure here means nothing new was queued or applied this week, not a partial write."
+        append_status "engine" "failing" "sheet-change-engine.ts failed (exit $rc) against the live sheet. It had applied $ENGINE_APPLIED change(s) before it stopped (counted from its change log; each is listed above with its undo command). See the run log ($LOG)."
       fi
-      rm -f "$ENGINE_OUT"
     fi
   else
     echo "skipping the engine step -- no service-account key file"
@@ -330,6 +412,35 @@ if [ "$DRY_RUN" = "0" ] && [ "$ENGINE_APPLIED" -gt 0 ] 2>/dev/null; then
   fi
 else
   echo "no production publish needed this run (dry run, or nothing was applied to the live sheet)"
+fi
+
+# ---------------------------------------------------------------------------
+# Click report: scripts/click-report.py reads the tap/click counts from
+# Cloudflare through Wrangler (Cloudflare's command-line tool) and writes
+# docs/research/click-events-report-<today>.csv, which weekly-digest.ts picks
+# up. Read-only on Cloudflare's side; never touches the sheet. Before
+# 2026-12-13 this job never ran it, so the digest's click section had nothing
+# newer than the last hand run (2026-09-04).
+# ---------------------------------------------------------------------------
+echo "running click-report.py (hard timeout 10 min)..."
+CLICK_LOG="$JOB_HOME/last-click-report.log"
+rc=0
+run_with_timeout 600 python3 scripts/click-report.py >"$CLICK_LOG" 2>&1 || rc=$?
+if [ "$rc" -eq 0 ] && [ -f "docs/research/click-events-report-${TODAY}.csv" ]; then
+  append_status "clicks" "ok"
+  echo "click report ok"
+elif [ "$rc" -eq 0 ]; then
+  append_status "clicks" "failing" "click-report.py finished but did not write today's click file (docs/research/click-events-report-${TODAY}.csv) -- see $CLICK_LOG"
+elif [ "$rc" -eq 124 ]; then
+  append_status "clicks" "failing" "click-report.py did not finish inside 10 minutes and was stopped -- Cloudflare may be slow. See $CLICK_LOG."
+elif grep -q 'wrangler login' "$CLICK_LOG" 2>/dev/null; then
+  append_status "clicks" "failing" "Wrangler (Cloudflare's command-line tool) is signed out, so the click counts could not be read. Fix: run \`npx wrangler login\` in the repo's worker folder; the next weekly run picks the clicks up."
+else
+  append_status "clicks" "failing" "click-report.py failed (exit $rc) -- see $CLICK_LOG for the reason."
+fi
+if [ "$rc" -ne 0 ]; then
+  echo "click report failed (exit $rc) -- see $CLICK_LOG"
+  tail -n 20 "$CLICK_LOG" || true
 fi
 
 # ---------------------------------------------------------------------------

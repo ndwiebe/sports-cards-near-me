@@ -34,6 +34,11 @@ Every Sunday at 7:00 AM (your Mac's local time), if the Mac is on:
    engine's other safety checks (does the sheet still look like what the
    change expected, does a delete shrink the sheet too much) still run before
    anything is written, and every applied change gets an undo command.
+   This step gets up to 10 minutes: it pauses a full minute whenever Google
+   says the sheet is being asked too often, so a normal week takes 2–3
+   minutes. If it ever runs out of time it is stopped completely, and the
+   summary says how many changes it had already made (each with its undo
+   command) rather than claiming nothing was written.
 4. **After a real run that changed the live sheet, publish it to the live
    site.** Saving to the sheet alone isn't enough to update
    sportscardsnearme.ca — see "`main` is the only branch" in this
@@ -43,13 +48,20 @@ Every Sunday at 7:00 AM (your Mac's local time), if the Mac is on:
    summary says so plainly. The site also rebuilds on its own every day at
    9:00 AM UTC, so a later successful build can carry the change — but the
    summary cannot see whether any build succeeded, so check the live page
-   before treating the change as published.
-5. **Write this week's summary** (the "digest") — a short, plain-English
+   before treating the change as published. This also runs when the engine
+   step timed out or failed partway, as long as it had written something.
+5. **Fetch the tap/click counts.** It runs `python3 scripts/click-report.py`,
+   which reads how many people pressed Call, Directions or Website from
+   Cloudflare (the service that runs the click counter), using Wrangler
+   (Cloudflare's command-line tool) and its saved sign-in. Read-only; it
+   never touches the sheet. If Wrangler is signed out, the summary says to
+   run `npx wrangler login` in the repo's `worker` folder.
+6. **Write this week's summary** (the "digest") — a short, plain-English
    write-up of what it posted automatically, what's held for a closer look,
    what's waiting on you (shop changes only, for now), whether a publish was
    requested (not whether it finished — the summary can't see that), and
    anything that broke.
-6. **Deliver the summary two ways:** a copy saved into your notes vault, and
+7. **Deliver the summary two ways:** a copy saved into your notes vault, and
    an emailed copy to dominathan@gmail.com (best-effort — if email fails, the
    vault copy still has everything and says so).
 
