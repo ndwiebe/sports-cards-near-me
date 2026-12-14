@@ -14,6 +14,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -150,12 +151,43 @@ def list_keys(namespace_id, prefix=KEY_PREFIX):
     return [item['name'] for item in data]
 
 
-def get_value(namespace_id, key):
-    raw = run_wrangler(['kv', 'key', 'get', f'--namespace-id={namespace_id}', '--remote', key]).strip()
+def parse_count(key, raw):
     try:
         return int(raw)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         raise ClickReportError(f"Key {key} held a non-integer value ({raw!r}) -- the counter's contract is broken.") from exc
+
+
+# Cloudflare's bulk read refuses more than 100 keys per request (API error 10029,
+# seen 2026-12-13).
+BULK_GET_LIMIT = 100
+
+
+def get_values(namespace_id, keys):
+    """{key: count} for every key, read 100 at a time with `wrangler kv bulk get`.
+
+    One `kv key get` per key took about a second each; at 2,417 keys (2026-12-13)
+    that was ~40 minutes, too long for the weekly job's 10-minute limit. A key that
+    comes back missing (null) fails the same way a non-integer value does -- never
+    counted as zero."""
+    keys = sorted(set(keys))
+    counts = {}
+    for start in range(0, len(keys), BULK_GET_LIMIT):
+        batch = keys[start:start + BULK_GET_LIMIT]
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+            json.dump(batch, f)
+            batch_file = f.name
+        try:
+            values = run_wrangler_json([
+                'kv', 'bulk', 'get', batch_file, f'--namespace-id={namespace_id}', '--remote',
+            ])
+        finally:
+            Path(batch_file).unlink(missing_ok=True)
+        if not isinstance(values, dict):
+            raise ClickReportError(f'`wrangler kv bulk get` returned {type(values).__name__}, expected a key -> value map.')
+        for key in batch:
+            counts[key] = parse_count(key, values.get(key))
+    return counts
 
 
 def parse_key(key):
@@ -346,7 +378,7 @@ def main():
     try:
         namespace_id = resolve_namespace_id()
         keys = list_keys(namespace_id)
-        key_counts = {key: get_value(namespace_id, key) for key in keys}
+        key_counts = get_values(namespace_id, keys)
         store_index = load_store_index()
         rows, malformed = build_rows(key_counts, store_index)
         current_month = date.today().strftime('%Y-%m')
@@ -355,7 +387,7 @@ def main():
         path = write_csv(rows)
         print(f'\nWrote {path.relative_to(REPO_ROOT)}')
         event_keys = list_keys(namespace_id, prefix='events:')
-        event_counts = {key: get_value(namespace_id, key) for key in set(event_keys)}
+        event_counts = get_values(namespace_id, event_keys)
         event_rows = build_event_rows(event_counts, store_index)
         event_path = write_event_csv(event_rows)
         print('\nEVENT RECORDS: accepted actions, not visitors or sales')
