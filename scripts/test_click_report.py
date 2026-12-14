@@ -277,23 +277,50 @@ class RunWranglerTests(unittest.TestCase):
         self.assertIn('but whoami is fine', str(ctx.exception))
 
 
-class GetValueTests(unittest.TestCase):
-    def test_rejects_non_integer_value(self):
-        original = click_report.run_wrangler
-        click_report.run_wrangler = lambda *a, **kw: 'not-a-number\n'
-        try:
-            with self.assertRaises(click_report.ClickReportError):
-                click_report.get_value('some-namespace-id', 'clicks:foo:directions:2026-08')
-        finally:
-            click_report.run_wrangler = original
+class GetValuesTests(unittest.TestCase):
+    """Bulk reads: 100 keys per wrangler call, strict integer values, nothing
+    missing silently counted as zero."""
 
-    def test_parses_plain_integer_text(self):
-        original = click_report.run_wrangler
-        click_report.run_wrangler = lambda *a, **kw: '3\n'
-        try:
-            self.assertEqual(click_report.get_value('some-namespace-id', 'clicks:foo:directions:2026-08'), 3)
-        finally:
-            click_report.run_wrangler = original
+    def _with_fake(self, fake):
+        original = click_report.run_wrangler_json
+        click_report.run_wrangler_json = fake
+        self.addCleanup(setattr, click_report, 'run_wrangler_json', original)
+
+    def test_batches_at_the_api_limit_and_passes_remote(self):
+        calls = []
+
+        def fake(args, cwd=None):
+            calls.append(args)
+            batch = json.loads(Path(args[3]).read_text())
+            return {k: '2' for k in batch}
+
+        self._with_fake(fake)
+        keys = [f'clicks:s{i}:call:2026-08' for i in range(250)]
+        counts = click_report.get_values('ns', keys)
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(all(a[:3] == ['kv', 'bulk', 'get'] and '--remote' in a for a in calls))
+        self.assertEqual(counts, {k: 2 for k in keys})
+
+    def test_rejects_non_integer_value(self):
+        self._with_fake(lambda args, cwd=None: {'clicks:foo:directions:2026-08': 'not-a-number'})
+        with self.assertRaises(click_report.ClickReportError):
+            click_report.get_values('ns', ['clicks:foo:directions:2026-08'])
+
+    def test_missing_key_fails_rather_than_counting_zero(self):
+        self._with_fake(lambda args, cwd=None: {'clicks:foo:directions:2026-08': None})
+        with self.assertRaises(click_report.ClickReportError):
+            click_report.get_values('ns', ['clicks:foo:directions:2026-08'])
+
+    def test_removes_its_temporary_key_file(self):
+        seen = []
+
+        def fake(args, cwd=None):
+            seen.append(args[3])
+            return {'clicks:foo:call:2026-08': '1'}
+
+        self._with_fake(fake)
+        click_report.get_values('ns', ['clicks:foo:call:2026-08'])
+        self.assertFalse(Path(seen[0]).exists())
 
 
 class ListKeysUsesRemoteTests(unittest.TestCase):
@@ -316,21 +343,21 @@ class ListKeysUsesRemoteTests(unittest.TestCase):
         self.assertIn('--remote', seen['args'])
         self.assertIn('--prefix=clicks:', seen['args'])
 
-    def test_get_value_passes_remote_flag(self):
-        # Same trap, other half of the pipeline. list_keys was guarded and get_value
-        # wasn't, so the flag could have been dropped here with the suite still green.
+    def test_get_values_passes_remote_flag(self):
+        # Same trap, other half of the pipeline: the value reads need --remote too,
+        # or the flag could be dropped here with the suite still green.
         seen = {}
 
         def fake_get(args, cwd=None):
             seen['args'] = args
-            return '3'
+            return {'clicks:a-shop:directions:2026-09': '3'}
 
-        original = click_report.run_wrangler
-        click_report.run_wrangler = fake_get
+        original = click_report.run_wrangler_json
+        click_report.run_wrangler_json = fake_get
         try:
-            click_report.get_value('some-namespace-id', 'clicks:a-shop:directions:2026-09')
+            click_report.get_values('some-namespace-id', ['clicks:a-shop:directions:2026-09'])
         finally:
-            click_report.run_wrangler = original
+            click_report.run_wrangler_json = original
         self.assertIn('--remote', seen['args'])
 
 

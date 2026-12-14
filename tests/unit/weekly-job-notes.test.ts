@@ -9,6 +9,29 @@ import { describe, expect, it } from 'vitest';
 const script = readFileSync(new URL('../../scripts/weekly-scnm-job.sh', import.meta.url), 'utf8');
 const publishNotes = [...script.matchAll(/append_status "publish" "(ok|failing)"(?: "([^"]*)")?/g)].map((m) => m[2] ?? '');
 
+// A timed-out engine run once kept writing to the live sheet while its note
+// told Nathan "nothing new was queued or applied ... not a partial write"
+// (2026-11-29, 2026-12-13). Failure notes must report what was applied instead.
+const engineFailureNotes = [...script.matchAll(/append_status "engine" "failing" "([^"]*)"/g)].map((m) => m[1] ?? '');
+
+describe('weekly job engine notes', () => {
+  it('finds the engine failure lines (dry-run timeout, dry-run failure, live timeout, live failure)', () => {
+    expect(engineFailureNotes.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('never promise that nothing was written', () => {
+    for (const note of engineFailureNotes) {
+      expect(note).not.toMatch(/nothing new was (queued or )?applied|not a partial write/i);
+    }
+  });
+
+  it('report the applied count on live-sheet failures', () => {
+    const live = engineFailureNotes.filter((n) => !/TEST COPY/.test(n));
+    expect(live.length).toBeGreaterThanOrEqual(2);
+    for (const note of live) expect(note).toContain('$ENGINE_APPLIED');
+  });
+});
+
 describe('weekly job publish notes', () => {
   it('finds the publish status lines (mock, gh missing, gh unauthenticated, dispatch ok, dispatch failed)', () => {
     expect(publishNotes.length).toBeGreaterThanOrEqual(5);

@@ -313,8 +313,9 @@ export function buildDigest(input: DigestInput): string {
   if (clickTrend === undefined) {
     lines.push(
       'Not reachable this run — that data lives in Cloudflare (the hosting service that ' +
-        'runs the click counter) and needs a one-time login step. Run ' +
-        '`python3 scripts/click-report.py` first, then re-run this digest.',
+        'runs the click counter). The weekly job fetches it with ' +
+        '`python3 scripts/click-report.py`; if that step failed, the reason is under ' +
+        '"Anything failing" below.',
     );
   } else if (clickTrend.length === 0) {
     lines.push('No taps have been recorded yet.');
