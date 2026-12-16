@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { SHOW_FORM_URL } from '../../../lib/forms';
 import showsJson from '../../../data/shows.json';
 import type { ShowRecord } from '../../../lib/shows';
-import { parseLocalDate, weekendWindow, showsThisWeekend, showTimingLabel } from '../../../lib/shows';
+import { parseLocalDate, isRecommendedShow, weekendWindow, showsThisWeekend, showTimingLabel } from '../../../lib/shows';
 import { PROVINCES } from '../../../lib/types';
 import { absoluteUrl, breadcrumbListLd, itemListLd, ldJson } from '../../../lib/seo';
 
@@ -18,9 +18,8 @@ const weekendShows = showsThisWeekend(shows, buildDate);
 
 // When nothing lands on this exact weekend, fall back to the next shows on
 // the calendar so the page stays useful instead of reading as empty/broken.
-const today = new Date(buildDate.getFullYear(), buildDate.getMonth(), buildDate.getDate());
 const upcomingAll = shows
-  .filter((s) => parseLocalDate(s.endDate ?? s.startDate).getTime() >= today.getTime())
+  .filter((s) => isRecommendedShow(s, buildDate))
   .sort((a, b) => parseLocalDate(a.startDate).getTime() - parseLocalDate(b.startDate).getTime());
 const comingSoon = weekendShows.length === 0 ? upcomingAll.slice(0, 6) : [];
 
