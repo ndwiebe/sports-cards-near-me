@@ -9,6 +9,8 @@ const url = (s: ShowRecord): string => `https://sportscardsnearme.ca/shows/${s.s
 describe('parseShowHours', () => {
   it('reads the common forms', () => {
     expect(parseShowHours('10:00 AM - 4:00 PM')).toEqual({ start: '10:00', end: '16:00' });
+    expect(parseShowHours('10 a.m.–4 p.m.')).toEqual({ start: '10:00', end: '16:00' });
+    expect(parseShowHours('10:30 AM - 10:45 AM')).toEqual({ start: '10:30', end: '10:45' });
     expect(parseShowHours('10am-5pm')).toEqual({ start: '10:00', end: '17:00' });
     expect(parseShowHours('9:30 AM - 3:00 PM')).toEqual({ start: '09:30', end: '15:00' });
   });
@@ -21,6 +23,8 @@ describe('parseShowHours', () => {
     // Multi-day shows carry per-day hours; a single start time would be invented.
     expect(parseShowHours('Fri 4-8pm, Sat 10-5, Sun 10-4')).toBeUndefined();
     expect(parseShowHours('Sat 10am-5pm, Sun 10am-4pm')).toBeUndefined();
+    expect(parseShowHours('10:75 AM - 4 PM')).toBeUndefined();
+    expect(parseShowHours('13 PM - 4 PM')).toBeUndefined();
     expect(parseShowHours('by appointment')).toBeUndefined();
     expect(parseShowHours(undefined)).toBeUndefined();
   });
@@ -59,18 +63,17 @@ describe('showEventLd', () => {
       const ld = showEventLd(s, url(s)) as any;
       expect(ld['@type']).toBe('Event');
       expect(ld.name, `${s.slug} name`).toBeTruthy();
-      expect(ld.startDate, `${s.slug} startDate`).toMatch(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/);
+      expect(ld.startDate, `${s.slug} startDate`).toMatch(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}([+-]\d{2}:\d{2})?)?$/);
       expect(ld.location.name, `${s.slug} location name`).toBeTruthy();
     }
   });
 
-  it('emits local time with no UTC offset, since shows span five time zones', () => {
+  it('preserves the source’s wall-clock time while adding known offsets', () => {
     const timed = shows.filter((s) => parseShowHours(s.hours) !== undefined);
     expect(timed.length).toBeGreaterThan(150);
     for (const s of timed) {
       const ld = showEventLd(s, url(s)) as any;
-      expect(ld.startDate).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
-      expect(ld.startDate, 'an offset would be wrong in most provinces').not.toMatch(/[+-]\d{2}:\d{2}$|Z$/);
+      expect(ld.startDate.slice(0, 16)).toBe(s.startDate + 'T' + parseShowHours(s.hours)!.start);
       expect(ld.endDate > ld.startDate).toBe(true);
     }
   });

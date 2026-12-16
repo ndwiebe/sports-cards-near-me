@@ -128,23 +128,23 @@ describe('parseLocalDate', () => {
 
 describe('isUpcoming', () => {
   it('treats a startDate equal to the build date as upcoming', () => {
-    expect(isUpcoming(makeShow('2026-07-11'), new Date(2026, 6, 11, 18, 0))).toBe(true);
+    expect(isUpcoming(makeShow('2026-07-11'), new Date('2026-07-11T18:00:00Z'))).toBe(true);
   });
 
   it('treats a startDate before the build date as not upcoming', () => {
-    expect(isUpcoming(makeShow('2026-07-10'), new Date(2026, 6, 11))).toBe(false);
+    expect(isUpcoming(makeShow('2026-07-10'), new Date('2026-07-11T18:00:00Z'))).toBe(false);
   });
 
   it('treats a startDate after the build date as upcoming', () => {
-    expect(isUpcoming(makeShow('2026-07-12'), new Date(2026, 6, 11))).toBe(true);
+    expect(isUpcoming(makeShow('2026-07-12'), new Date('2026-07-11T18:00:00Z'))).toBe(true);
   });
 
   it('treats a multi-day show as upcoming while the build date falls between start and end', () => {
-    expect(isUpcoming(makeShow('2026-07-10', '2026-07-12'), new Date(2026, 6, 11))).toBe(true);
+    expect(isUpcoming(makeShow('2026-07-10', '2026-07-12'), new Date('2026-07-11T18:00:00Z'))).toBe(true);
   });
 
   it('treats a multi-day show as not upcoming once the end date has passed', () => {
-    expect(isUpcoming(makeShow('2026-07-10', '2026-07-12'), new Date(2026, 6, 13))).toBe(false);
+    expect(isUpcoming(makeShow('2026-07-10', '2026-07-12'), new Date('2026-07-13T18:00:00Z'))).toBe(false);
   });
 });
 
@@ -195,28 +195,28 @@ const asLocalIso = (d: Date): string =>
 describe('weekendWindow', () => {
   it('rolls a Monday forward to the upcoming Friday-Sunday', () => {
     // 2026-07-13 is a Monday
-    const { start, end } = weekendWindow(new Date(2026, 6, 13));
+    const { start, end } = weekendWindow(new Date('2026-07-13T18:00:00Z'));
     expect(asLocalIso(start)).toBe('2026-07-17');
     expect(asLocalIso(end)).toBe('2026-07-19');
   });
 
   it('keeps a Friday build date as the start of that same weekend', () => {
     // 2026-07-17 is a Friday
-    const { start, end } = weekendWindow(new Date(2026, 6, 17));
+    const { start, end } = weekendWindow(new Date('2026-07-17T18:00:00Z'));
     expect(asLocalIso(start)).toBe('2026-07-17');
     expect(asLocalIso(end)).toBe('2026-07-19');
   });
 
   it('keeps a Sunday build date within the weekend already under way', () => {
     // 2026-07-19 is a Sunday
-    const { start, end } = weekendWindow(new Date(2026, 6, 19));
+    const { start, end } = weekendWindow(new Date('2026-07-19T18:00:00Z'));
     expect(asLocalIso(start)).toBe('2026-07-17');
     expect(asLocalIso(end)).toBe('2026-07-19');
   });
 });
 
 describe('isInWeekend', () => {
-  const window = weekendWindow(new Date(2026, 6, 13)); // Mon -> Fri 17 - Sun 19
+  const window = weekendWindow(new Date('2026-07-13T18:00:00Z')); // Mon -> Fri 17 - Sun 19
 
   it('is true for a show starting inside the window', () => {
     expect(isInWeekend(makeShow('2026-07-18'), window)).toBe(true);
@@ -235,12 +235,12 @@ describe('isInWeekend', () => {
 describe('showsThisWeekend', () => {
   it('returns only shows overlapping the weekend, sorted chronologically', () => {
     const shows = [makeShow('2026-07-19'), makeShow('2026-07-17'), makeShow('2026-07-10')];
-    const result = showsThisWeekend(shows, new Date(2026, 6, 13));
+    const result = showsThisWeekend(shows, new Date('2026-07-13T18:00:00Z'));
     expect(result.map((s) => s.startDate)).toEqual(['2026-07-17', '2026-07-19']);
   });
 
   it('returns an empty array when nothing falls on the weekend', () => {
-    expect(showsThisWeekend([makeShow('2026-07-10')], new Date(2026, 6, 13))).toEqual([]);
+    expect(showsThisWeekend([makeShow('2026-07-10')], new Date('2026-07-13T18:00:00Z'))).toEqual([]);
   });
 });
 

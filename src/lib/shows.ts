@@ -3,6 +3,7 @@ import type { ProvinceCode } from './types';
 import { PROVINCES } from './types';
 import { sanitizeText, slugify } from './transform';
 import { httpUrl } from './stores-build';
+import { dateAtVenue, NATIONAL_CALENDAR_ZONE, venueTimestamp, venueZone } from './show-time-zone';
 
 export interface ShowRecord {
   slug: string;
@@ -97,16 +98,15 @@ export function parseLocalDate(iso: string): Date {
 }
 
 // "Upcoming" is a build-time snapshot: it compares each show's last day
-// (endDate, or startDate for single-day shows) to the date the static site
+// (endDate, or startDate for single-day shows) to the venue-local date when the static site
 // was generated, not the visitor's request time. A multi-day show stays
 // upcoming through its last day rather than dropping out the morning after
 // it starts. That's acceptable here because the site rebuilds daily
-// (scheduled GitHub Actions run + pushes to `redesign`), so the
+// (scheduled GitHub Actions run + pushes to `main`), so the
 // upcoming/past boundary is never more than a day stale — a page can't
 // recompute this itself since there's no server, only pre-rendered HTML.
 export function isUpcoming(show: ShowRecord, buildDate: Date): boolean {
-  const today = new Date(buildDate.getFullYear(), buildDate.getMonth(), buildDate.getDate());
-  return parseLocalDate(show.endDate ?? show.startDate).getTime() >= today.getTime();
+  return (show.endDate ?? show.startDate) >= dateAtVenue(buildDate, venueZone(show) ?? NATIONAL_CALENDAR_ZONE);
 }
 
 export interface ShowMonthGroup {
@@ -220,8 +220,10 @@ export interface WeekendWindow {
 // buildDate. Mon-Thu roll forward to the upcoming Friday; Fri/Sat/Sun use
 // the weekend already under way, so the page never skips the weekend it's
 // published during. Both ends are local-calendar midnight, inclusive.
-export function weekendWindow(buildDate: Date): WeekendWindow {
-  const today = new Date(buildDate.getFullYear(), buildDate.getMonth(), buildDate.getDate());
+// Use one Eastern window for the Canada-wide page so its heading and list agree.
+// Single-show labels instead pass the event’s local zone.
+export function weekendWindow(buildDate: Date, zone = NATIONAL_CALENDAR_ZONE): WeekendWindow {
+  const today = parseLocalDate(dateAtVenue(buildDate, zone));
   const daysSinceFriday = (today.getDay() - 5 + 7) % 7;
   const fridayOffset = daysSinceFriday <= 2 ? -daysSinceFriday : 7 - daysSinceFriday;
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() + fridayOffset);
@@ -255,11 +257,12 @@ export function showsThisWeekend(shows: ShowRecord[], buildDate: Date): ShowReco
  */
 export function showTimingLabel(show: ShowRecord, buildDate: Date): string | undefined {
   if (!isRecommendedShow(show, buildDate)) return undefined;
-  const today = new Date(buildDate.getFullYear(), buildDate.getMonth(), buildDate.getDate());
-  const daysUntilStart = Math.round((parseLocalDate(show.startDate).getTime() - today.getTime()) / 86_400_000);
+  const zone = venueZone(show) ?? NATIONAL_CALENDAR_ZONE;
+  const today = dateAtVenue(buildDate, zone);
+  const daysUntilStart = (Date.parse(show.startDate) - Date.parse(today)) / 86_400_000;
   if (daysUntilStart <= 0) return 'Today';
   if (daysUntilStart === 1) return 'Tomorrow';
-  if (isInWeekend(show, weekendWindow(buildDate))) return 'This Weekend';
+  if (isInWeekend(show, weekendWindow(buildDate, zone))) return 'This Weekend';
   return new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }).format(parseLocalDate(show.startDate));
 }
 
@@ -305,7 +308,7 @@ export function rowToShow(cells: GvizRow): ShowRecord | null {
  * ------------------------------------------------------------------------- */
 
 /** `10:00 AM - 4:00 PM`, `9-3`, `10am-5pm` -> 24h start/end. */
-const HOURS_RE = /^\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[-–—to]+\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*$/i;
+const HOURS_RE = /^\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:[-–—]|to)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*$/i;
 
 /**
  * Start and end clock times parsed from a free-text hours string.
@@ -316,12 +319,12 @@ const HOURS_RE = /^\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[-–—to]+\s*(\d{1,2
  */
 export function parseShowHours(hours: string | undefined): { start: string; end: string } | undefined {
   if (hours === undefined) return undefined;
-  const m = HOURS_RE.exec(hours);
+  const m = HOURS_RE.exec(hours.replace(/([ap])\.m\./gi, '$1m'));
   if (m === null) return undefined;
 
   const to24 = (h: string, mer: string | undefined, other: string | undefined): number | undefined => {
     let n = Number(h);
-    if (n < 1 || n > 23) return undefined;
+    if (n > 23 || ((mer ?? other) !== undefined && (n < 1 || n > 12))) return undefined;
     // "10-4" with no meridiem anywhere: a card show runs daytime, and an end
     // hour lower than the start means the afternoon. Only ever applied to the
     // END of a pair, never to invent an AM/PM the string did not carry.
@@ -333,9 +336,11 @@ export function parseShowHours(hours: string | undefined): { start: string; end:
 
   const sh = to24(m[1]!, m[3], m[6]);
   let eh = to24(m[4]!, m[6], m[3]);
-  if (sh === undefined || eh === undefined) return undefined;
-  if (eh < sh && eh + 12 <= 23) eh += 12; // 10-4 -> 10:00-16:00
-  if (eh <= sh) return undefined;
+  const sm = Number(m[2] ?? '0');
+  const em = Number(m[5] ?? '0');
+  if (sh === undefined || eh === undefined || sm > 59 || em > 59) return undefined;
+  if (!m[3] && !m[6] && eh < sh && eh + 12 <= 23) eh += 12; // 10-4 -> 10:00-16:00
+  if (eh * 60 + em <= sh * 60 + sm) return undefined;
 
   const pad = (n: number): string => String(n).padStart(2, '0');
   return { start: `${pad(sh)}:${m[2] ?? '00'}`, end: `${pad(eh)}:${m[5] ?? '00'}` };
@@ -353,18 +358,15 @@ export function admissionPrice(admission: string | undefined): number | undefine
 /**
  * Event JSON-LD for a show page.
  *
- * Times are emitted WITHOUT a UTC offset (`2026-09-12T10:00`). That is valid
- * ISO 8601 and schema.org reads it as the venue's local time, which is exactly
- * what "doors at 10" means. Shows span five Canadian time zones — two of which
- * handle daylight saving differently — so a computed offset would be wrong more
- * often than absent one is.
+ * Preserve wall-clock hours; add a date-specific offset only when the venue zone and time are unambiguous.
  */
 export function showEventLd(show: ShowRecord, canonicalUrl: string): Record<string, unknown> {
   const t = parseShowHours(show.hours);
   const price = admissionPrice(show.admission);
-  const start = t !== undefined ? `${show.startDate}T${t.start}` : show.startDate;
+  const zone = venueZone(show);
+  const start = t !== undefined ? venueTimestamp(show.startDate, t.start, zone) : show.startDate;
   const endDay = show.endDate ?? show.startDate;
-  const end = t !== undefined ? `${endDay}T${t.end}` : show.endDate;
+  const end = t !== undefined ? venueTimestamp(endDay, t.end, zone) : show.endDate;
 
   return {
     '@context': 'https://schema.org',
