@@ -66,6 +66,17 @@ for arg in "$@"; do
   esac
 done
 
+# Fingerprint of THIS file as bash started reading it. bash reads a script as it
+# runs, from the file it opened at start; the `git reset --hard` below replaces
+# the file on disk but not the copy bash already has open. So without the
+# re-start after the sync, every run used LAST week's job script and only the
+# run after a fix used the fix. That is what happened on 2026-12-20: the Dec 14
+# timeout fix (10-minute limit, click report, publish after partial runs) was
+# fetched that morning, but the run itself still executed the Oct 29 script --
+# old 2-minute limit, old "nothing was applied" note, no click report.
+SELF_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
+SELF_CKSUM="$(cksum < "${BASH_SOURCE[0]}")"
+
 # ---------------------------------------------------------------------------
 # Small helpers
 # ---------------------------------------------------------------------------
@@ -197,11 +208,22 @@ mkdir -p "$JOB_HOME" "$LOG_DIR"
 find "$LOG_DIR" -name '*.log' -mtime +90 -delete 2>/dev/null || true
 # `|| true`: under `set -e`, a false test here made every real (non-dry) run exit
 # silently before logging started.
-LOG="$LOG_DIR/$(date +%Y-%m-%d-%H%M)$([ "$DRY_RUN" = "1" ] && echo '-dryrun' || true).log"
-exec >>"$LOG" 2>&1
-echo "=== scnm-weekly-job start $(date) (dry_run=$DRY_RUN) ==="
+# SCNM_JOB_REEXEC_LOG is set only by this script's own re-start after the
+# sync (see SELF_CKSUM above): keep writing to the same log, and the lock is
+# already ours.
+if [ -n "${SCNM_JOB_REEXEC_LOG:-}" ]; then
+  LOG="$SCNM_JOB_REEXEC_LOG"
+  exec >>"$LOG" 2>&1
+  echo "=== re-started from the freshly synced copy of this script $(date) (dry_run=$DRY_RUN) ==="
+else
+  LOG="$LOG_DIR/$(date +%Y-%m-%d-%H%M)$([ "$DRY_RUN" = "1" ] && echo '-dryrun' || true).log"
+  exec >>"$LOG" 2>&1
+  echo "=== scnm-weekly-job start $(date) (dry_run=$DRY_RUN) ==="
+fi
 
-if [ -f "$LOCK" ]; then
+if [ -n "${SCNM_JOB_REEXEC_LOG:-}" ]; then
+  :  # our own lock, taken before the re-start
+elif [ -f "$LOCK" ]; then
   if [ -n "$(find "$LOCK" -mmin -180 2>/dev/null)" ]; then
     echo "lock present and fresh -- another run is active; exiting"
     exit 0
@@ -244,6 +266,22 @@ fi
 git checkout -q main 2>/dev/null || git checkout -q -b main origin/main
 git reset --hard origin/main >/dev/null
 echo "repo synced to $(git rev-parse --short HEAD) (origin/main)"
+
+# If the sync changed this very script, run the new copy instead of carrying on
+# with the stale one bash already has open (see SELF_CKSUM at the top). Only
+# when we ARE the dedicated checkout's copy -- a hand-run --dry-run from another
+# checkout keeps running the script it was started with. The re-started run
+# keeps the lock and the log; this run's status file is empty at this point
+# (nothing has been recorded yet), so it is simply dropped.
+SYNCED_SCRIPT="$JOB_REPO/scripts/weekly-scnm-job.sh"
+if [ -z "${SCNM_JOB_REEXEC_LOG:-}" ] \
+   && [ "$SELF_PATH" = "$(cd "$JOB_REPO/scripts" && pwd -P)/weekly-scnm-job.sh" ] \
+   && [ "$(cksum < "$SYNCED_SCRIPT")" != "$SELF_CKSUM" ]; then
+  echo "weekly-scnm-job.sh changed in this sync -- re-starting from the new copy"
+  rm -f "$STATUS_FILE"
+  trap - EXIT
+  SCNM_JOB_REEXEC_LOG="$LOG" exec "$BASH" "$SYNCED_SCRIPT" "$@"
+fi
 
 echo "npm ci..."
 if ! run_with_timeout 300 npm ci --silent; then

@@ -49,3 +49,26 @@ describe('weekly job publish notes', () => {
     }
   });
 });
+
+// bash keeps reading the script file it opened at start, so the `git reset
+// --hard` that syncs the dedicated checkout doesn't change the run already in
+// progress. On 2026-12-20 that ran the Oct 29 script a week after the Dec 14
+// fix was merged. The job must re-start itself from the synced copy, after the
+// reset and before any real step.
+describe('weekly job self-update', () => {
+  const reset = script.indexOf('git reset --hard origin/main');
+  const reexec = script.indexOf('exec "$BASH" "$SYNCED_SCRIPT" "$@"');
+  const npmCi = script.indexOf('npm ci --silent');
+
+  it('re-starts from the synced copy between the reset and npm ci', () => {
+    expect(reset).toBeGreaterThan(0);
+    expect(reexec).toBeGreaterThan(reset);
+    expect(npmCi).toBeGreaterThan(reexec);
+  });
+
+  it('fingerprints itself before anything else runs, and keeps the lock on the re-start', () => {
+    expect(script.indexOf('SELF_CKSUM="$(cksum <')).toBeGreaterThan(0);
+    expect(script.indexOf('SELF_CKSUM="$(cksum <')).toBeLessThan(script.indexOf('touch "$LOCK"'));
+    expect(script).toMatch(/if \[ -n "\$\{SCNM_JOB_REEXEC_LOG:-\}" \]; then\n\s+:\s+# our own lock/);
+  });
+});

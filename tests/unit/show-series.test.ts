@@ -60,6 +60,17 @@ describe('groupShowsIntoSeries', () => {
     expect(series.province).toBe('AB');
   });
 
+  it('treats names that differ only in punctuation as one series (2026-12-20 deploy blocker)', () => {
+    const shows = [
+      makeShow({ slug: 'a', name: 'The Woodstock Toy & Collectibles Expo!', city: 'Woodstock', citySlug: 'woodstock', province: 'ON', startDate: '2026-11-08' }),
+      makeShow({ slug: 'b', name: 'The Woodstock Toy & Collectibles Expo', city: 'Woodstock', citySlug: 'woodstock', province: 'ON', startDate: '2026-12-27' }),
+      makeShow({ slug: 'c', name: 'The Woodstock Toy & Collectibles Expo', city: 'Woodstock', citySlug: 'woodstock', province: 'ON', startDate: '2027-01-31' }),
+    ];
+    const series = groupShowsIntoSeries(shows);
+    expect(series).toHaveLength(1);
+    expect(series[0]!.shows.map((s) => s.slug)).toEqual(['a', 'b', 'c']);
+  });
+
   it('every series slug is unique against the live dataset (pinned guard)', () => {
     const series = groupShowsIntoSeries(showsJson as ShowRecord[]);
     const slugs = series.map((s) => s.slug);
