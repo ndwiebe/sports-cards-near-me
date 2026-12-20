@@ -18,7 +18,9 @@
   before this plist is loaded: run `bash scripts/weekly-scnm-job.sh --dry-run`
   by hand once first (from any up-to-date checkout of this repo) to create it;
   every run after that re-syncs itself from GitHub, including picking up
-  future edits to weekly-scnm-job.sh itself.
+  future edits to weekly-scnm-job.sh itself: when the sync changes the script,
+  the run re-starts itself from the new copy (before 2026-12-20 it carried on
+  with the old one, so a fix only took effect the week after).
 
   WAKE BEHAVIOR: launchd does NOT queue missed StartCalendarInterval runs like
   cron can appear to -- if the Mac is asleep or off at Sunday 07:00, launchd

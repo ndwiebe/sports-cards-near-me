@@ -151,7 +151,12 @@ export interface ShowSeries {
  * 2026-09-23: 42 of 95 unique (name, city) combinations have 2+ dates.
  */
 export function seriesKey(show: ShowRecord): string {
-  return `${show.name.trim().toLowerCase()}|${show.province}|${show.citySlug}`;
+  // Keyed on the slugified name, the same form the series URL is built from.
+  // Lowercasing alone let "The Woodstock Toy & Collectibles Expo" and "...Expo!"
+  // become two series with one slug (2026-12-20): the pinned uniqueness test
+  // went red and blocked that day's deploy. Names that only differ in
+  // punctuation are the same show to a reader, so they are one series here.
+  return `${slugify(show.name)}|${show.province}|${show.citySlug}`;
 }
 
 export function groupShowsIntoSeries(shows: ShowRecord[]): ShowSeries[] {
