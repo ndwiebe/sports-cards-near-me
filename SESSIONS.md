@@ -656,3 +656,7 @@ Codex isolated `scnm-event-markup` / `codex/event-markup-20261111`: owner-confir
 ### 2026-11-28 — three new guides (weekend shows, two French)
 
 Claude Code in `scnm-guides-nov28` / `guides/weekend-shows-and-french-nov28` (pages lane): adds `/guides/card-shows-this-weekend-canada/` plus two French guides, `/guides/ou-vendre-cartes-de-hockey-montreal-quebec/` and `/guides/combien-valent-mes-cartes-de-hockey/`. `Base.astro` gains an optional `lang` prop (default `en`) so the French pages render `<html lang="fr-CA">`; no other page changes. All counts in the copy are computed at build time. Typecheck, 644 unit tests and a 1,593-page build pass; no horizontal overflow at 375px. French pages are a test: re-read Search Console around 2027-01-09 for French queries. Merge is Nathan-gated.
+
+### 2026-12-21 — subscribable show calendars
+
+Claude (cloud session, branch `feat/show-calendar-subscribe-2026-12-21`, lib + pages lanes): adds `/shows/<province>/calendar.ics`, `/shows/calendar.ics` and a subscribe box on those pages. `src/lib/shows.ts` is not touched. Merge is Nathan-gated.
