@@ -59,6 +59,12 @@ jobs:
       - run: npm run test:e2e
         env:
           CI: 'true'
+      # Every URL in the live sitemap must still exist (page or redirect) after this
+      # build, or Google reports it as Not found. A push stops here so the redirect row
+      # gets added; the daily scheduled rebuild only warns, so a show removed in the
+      # sheet never holds up the rest of the directory.
+      - name: Check no published URL disappears
+        run: node scripts/check-dropped-urls.mjs ${{ github.event_name == 'schedule' && '--warn-only' || '' }}
       - name: Deploy to Cloudflare Pages
         if: ${{ github.event_name != 'pull_request' }}
         uses: cloudflare/wrangler-action@v4

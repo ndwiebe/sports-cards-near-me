@@ -46,5 +46,11 @@
   "/shows/ontario-2026/": "/shows/ontario/",
   "/shows/ontario-2027/": "/shows/ontario/",
   "/shows/quebec-2026/": "/shows/quebec/",
-  "/shows/saskatchewan-2026/": "/shows/saskatchewan/"
+  "/shows/saskatchewan-2026/": "/shows/saskatchewan/",
+  "/shows/saskatchewan-2027/": "/shows/saskatchewan/",
+  "/store/avalon-hobbies-medicine-hat/": "/alberta/medicine-hat/",
+  "/store/digital-oasis-windsor/": "/ontario/windsor/",
+  "/shows/sports-card-tcg-pokemon-card-show-kingston-2027-01-30/": "/shows/sports-card-tcg-pokemon-card-show-kingston-2027-02-13/",
+  "/shows/series/sports-card-tcg-pokemon-card-show-kingston/": "/shows/sports-card-tcg-pokemon-card-show-kingston-2027-02-13/",
+  "/shows/holiday-collector-expo-kingston-2026-12-19/": "/shows/the-holiday-collector-expo-kingston-2026-12-19/"
 }
