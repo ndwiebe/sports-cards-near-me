@@ -1,0 +1,35 @@
+---
+import { calendarLinks } from '../lib/show-calendar';
+import { absoluteUrl } from '../lib/seo';
+
+interface Props {
+  /** Site path of the .ics feed. */
+  path: string;
+  /** Reads after "every" and "new", e.g. "Ontario" or "Canadian". */
+  region: string;
+}
+const { path, region } = Astro.props;
+const links = calendarLinks(absoluteUrl(Astro.site, path));
+const action = 'inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold';
+---
+<section class="mt-8 max-w-2xl rounded-xl border border-bord bg-panel p-5" data-subscribe-calendar>
+  <h2 class="text-2xl">Put these shows in your calendar</h2>
+  <p class="mt-2 text-sm text-paper/85">
+    Subscribe once and every {region} show we list appears in your own calendar app. New shows and date changes follow on their own. It's free, with no sign-up.
+  </p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <a href={links.webcal} class={`${action} text-ink`} style="background:var(--gradient-refractor)">Apple Calendar or Outlook</a>
+    <a href={links.google} target="_blank" rel="noopener" class={`${action} border border-bord hover:border-prizm`}>Google Calendar</a>
+  </div>
+  <details class="mt-4 text-sm text-muted">
+    <summary class="cursor-pointer hover:text-paper">Using another app, or a button didn't work?</summary>
+    <p class="mt-2">
+      Copy this address and paste it where your calendar app says "subscribe" or "add from URL":
+    </p>
+    <code class="mt-2 block select-all break-all rounded-lg border border-bord p-3 text-paper">{links.https}</code>
+    <p class="mt-2">
+      Google Calendar only takes a new subscription on a computer. After that it shows on your phone too.
+      Calendar apps check for changes on their own schedule, often about once a day.
+    </p>
+  </details>
+</section>
