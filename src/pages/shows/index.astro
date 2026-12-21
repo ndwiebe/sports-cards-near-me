@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SubscribeCalendar from '../../components/SubscribeCalendar.astro';
+import { NATIONAL_CALENDAR_PATH } from '../../lib/show-calendar';
 import { SHOW_FORM_URL } from '../../lib/forms';
 import showsJson from '../../data/shows.json';
 import type { ShowRecord } from '../../lib/shows';
@@ -76,6 +78,8 @@ const provinceLinks = [...new Set((showsJson as ShowRecord[]).map((s) => s.provi
       </li>
     ))}
   </ul>
+
+  <SubscribeCalendar path={NATIONAL_CALENDAR_PATH} region="Canadian" />
 
   {upcoming.length === 0 ? (
     <p class="mt-8 max-w-prose text-muted">

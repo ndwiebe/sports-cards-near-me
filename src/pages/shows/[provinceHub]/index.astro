@@ -1,5 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import SubscribeCalendar from '../../../components/SubscribeCalendar.astro';
+import { provinceCalendarPath } from '../../../lib/show-calendar';
 import { SHOW_FORM_URL } from '../../../lib/forms';
 import showsJson from '../../../data/shows.json';
 import type { ShowRecord } from '../../../lib/shows';
@@ -101,6 +103,8 @@ const showListLd = itemListLd(
     Run a show in {province.name}, or know one we're missing?{' '}
     <a href={SHOW_FORM_URL} target="_blank" rel="noopener" class="text-prizm">Add it</a> — it's free, and a person reviews every submission.
   </p>
+
+  <SubscribeCalendar path={provinceCalendarPath(province.slug)} region={province.name} />
 
   {provinceShows.length === 0 ? (
     <p class="mt-10 max-w-prose text-muted">
