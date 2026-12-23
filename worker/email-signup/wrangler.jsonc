@@ -1,0 +1,13 @@
+{
+  "name": "scnm-email-signup",
+  "main": "index.js",
+  "compatibility_date": "2026-08-01",
+  // Created from schema.sql on 2026-12-23.
+  // The id is not a secret; reading the database needs the Cloudflare account.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "scnm-email-signups", "database_id": "63f910a2-e258-464d-8b6b-acc7f2a04558" }
+  ],
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

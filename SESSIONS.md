@@ -660,3 +660,7 @@ Claude Code in `scnm-guides-nov28` / `guides/weekend-shows-and-french-nov28` (pa
 ### 2026-12-21 — subscribable show calendars
 
 Claude (cloud session, branch `feat/show-calendar-subscribe-2026-12-21`, lib + pages lanes): adds `/shows/<province>/calendar.ics`, `/shows/calendar.ics` and a subscribe box on those pages. `src/lib/shows.ts` is not touched. Merge is Nathan-gated.
+
+### 2026-12-23 — newsletter sign-up form (switched off)
+
+Claude (cloud session, branch `feat/email-signup-2026-12-23`, pages + lib lanes): sign-up form on `/` and `/shows/`, write-only Worker in `worker/email-signup/`, privacy wording tied to the same switch. Launch steps and the mailing-address question are in `docs/email-signup.md`. Merge is Nathan-gated.

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { absoluteUrl, breadcrumbListLd, ldJson } from '../lib/seo';
+import { SIGNUP_URL } from '../lib/signup';
 
 // Written from what this site actually does, verified against the built output:
 // a Cloudflare Web Analytics beacon (cookieless), Mapbox tiles loaded only when
@@ -10,7 +11,8 @@ import { absoluteUrl, breadcrumbListLd, ldJson } from '../lib/seo';
 // with it — a privacy policy that describes a site you no longer run is worse
 // than none at all.
 const CONTACT = 'slabsavvycpa@gmail.com';
-const UPDATED = '2026-09-08';
+// The list wording below follows the same switch as the sign-up form itself.
+const UPDATED = SIGNUP_URL ? '2026-12-23' : '2026-09-08';
 
 const title = 'Privacy Policy';
 const description =
@@ -32,7 +34,7 @@ const breadcrumbLd = breadcrumbListLd([
   <div class="mt-8 max-w-prose space-y-6 text-paper/90">
     <p data-answer-capsule>
       Sports Cards Near Me does not set cookies, does not run ad networks or ad-tech trackers, does not have user
-      accounts, and does not sell visitor data. Cloudflare processes visit statistics and anonymous button counts without visitor profiles. If you submit one of our forms or email us, we keep what you send so we can act on it.
+      accounts, and does not sell visitor data. Cloudflare processes visit statistics and anonymous button counts without visitor profiles. If you submit one of our forms{SIGNUP_URL && ', join the email list'} or email us, we keep what you send so we can act on it.
     </p>
     <p class="text-sm text-muted">Last updated {UPDATED}.</p>
 
@@ -42,7 +44,7 @@ const breadcrumbLd = breadcrumbListLd([
       retargeting pixel runs here. If a paid Featured listing appears on a page in future, it will be ordinary
       content served from this site and clearly labelled as a paid advertisement — not an ad delivered by a third
       party, and it will not track you.
-      Nothing you do here is sold, rented, or shared with a data broker, and there is no email list to be added to.
+      Nothing you do here is sold, rented, or shared with a data broker{SIGNUP_URL ? ', and you are only on the email list if you add yourself' : ', and there is no email list to be added to'}.
       Fonts are served from this site rather than a font CDN, so loading a page does not announce your visit to a
       third-party font provider.
     </p>
@@ -93,6 +95,23 @@ const breadcrumbLd = breadcrumbListLd([
       shown there.
     </p>
 
+    {SIGNUP_URL && (
+      <>
+        <h2 class="text-3xl">Email list</h2>
+        <p>
+          If you sign up for the newsletter, I keep your email address, the date and time, the page you signed up on,
+          and which version of the sign-up wording you saw. They are kept in a private Cloudflare database that is not
+          part of this site and cannot be read through it, and used only to send you that newsletter. Cloudflare
+          receives the request, including your IP address, which is used briefly to limit repeated sign-ups and is not
+          saved with your email.
+        </p>
+        <p>
+          The newsletter has not started, so nothing is sent when you sign up. To come off the list, email{' '}
+          <a href={`mailto:${CONTACT}`} class="text-prizm">{CONTACT}</a> and your record will be deleted.
+        </p>
+      </>
+    )}
+
     <h2 class="text-3xl">Email</h2>
     <p>
       If you email <a href={`mailto:${CONTACT}`} class="text-prizm">{CONTACT}</a>, I keep the message so I can
@@ -102,7 +121,7 @@ const breadcrumbLd = breadcrumbListLd([
     <h2 class="text-3xl">Hosting</h2>
     <p>
       The site is static and hosted on GitHub Pages. Like any web host, GitHub receives the requests needed to serve
-      a page, including your IP address, and handles those under its own terms. The site has no visitor account database. The separate Cloudflare service stores the button records and older aggregate totals described above.
+      a page, including your IP address, and handles those under its own terms. The site has no visitor account database. The separate Cloudflare service stores the button records and older aggregate totals described above{SIGNUP_URL && ', and another holds the email list'}.
     </p>
 
     <h2 class="text-3xl">Links to other sites</h2>
