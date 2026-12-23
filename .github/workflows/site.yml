@@ -24,6 +24,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Newsletter sign-up form switch, for the build and the browser tests. Public by
+      # design. Remove it and both the form and its privacy wording go away.
+      PUBLIC_SIGNUP_URL: https://scnm-email-signup.dominathan.workers.dev/
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
