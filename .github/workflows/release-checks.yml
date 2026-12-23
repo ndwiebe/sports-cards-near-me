@@ -7,6 +7,10 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
+    env:
+      # Builds the sign-up form so it is tested. The browser tests answer this
+      # address themselves; nothing is sent to it from here.
+      PUBLIC_SIGNUP_URL: https://scnm-email-signup.dominathan.workers.dev/
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

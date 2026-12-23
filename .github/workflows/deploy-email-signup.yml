@@ -1,0 +1,35 @@
+name: deploy-email-signup
+
+# Deploys the newsletter sign-up Worker (worker/email-signup). Never prints or
+# exports sign-ups: this repo and its logs are public.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['worker/email-signup/**']
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Stop if the database is not set up yet
+        run: |
+          if grep -q SET_AT_LAUNCH worker/email-signup/wrangler.jsonc; then
+            echo "::error::Put the D1 database id in worker/email-signup/wrangler.jsonc first."
+            exit 1
+          fi
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          wranglerVersion: "4.36.0" # first version with the ratelimits setting
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker/email-signup
+          command: deploy

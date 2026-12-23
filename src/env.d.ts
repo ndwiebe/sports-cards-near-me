@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_MAPBOX_TOKEN?: string;
+  readonly PUBLIC_SIGNUP_URL?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

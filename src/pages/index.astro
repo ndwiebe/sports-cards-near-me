@@ -11,6 +11,7 @@ import { parseLocalDate, isUpcoming, isRecommendedShow } from '../lib/shows';
 import { provincesWithStores, citiesIn } from '../lib/stores';
 import { toMapResellers } from '../lib/map-data';
 import MapIsland from '../components/MapIsland.astro';
+import SignupForm from '../components/SignupForm.astro';
 
 const stores = storesJson as Store[];
 // Only genuine closures — stores-closed.json also holds shops that moved online.
@@ -184,6 +185,8 @@ const buildDateLabel = showDateFormat.format(buildDate);
       <p class="mt-4 text-sm text-muted"><a href="/shows/" class="text-prizm">See all upcoming shows</a></p>
     </section>
   )}
+
+  <SignupForm />
 
   <section class="mt-16" id="browse">
     <h2 class="text-3xl">Browse by province</h2>

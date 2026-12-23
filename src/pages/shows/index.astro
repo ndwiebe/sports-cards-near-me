@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SubscribeCalendar from '../../components/SubscribeCalendar.astro';
+import SignupForm from '../../components/SignupForm.astro';
 import { NATIONAL_CALENDAR_PATH } from '../../lib/show-calendar';
 import { SHOW_FORM_URL } from '../../lib/forms';
 import showsJson from '../../data/shows.json';
@@ -108,6 +109,8 @@ const provinceLinks = [...new Set((showsJson as ShowRecord[]).map((s) => s.provi
       ))}
     </div>
   )}
+
+  <SignupForm />
 
   {past.length > 0 && (
     <details class="mt-16">
