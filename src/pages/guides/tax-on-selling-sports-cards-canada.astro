@@ -28,18 +28,18 @@ const published = '2026-08-10';
 const modified = '2026-08-10';
 
 const capsule =
-  'Often no. If you are a collector and the card sold for $1,000 or less, Canada’s personal-use property rules treat both what you paid and what you received as at least $1,000, so there is no gain to report. Tax starts in two situations: a single card or set sells for more than $1,000, which is a capital gain where half the profit above $1,000 is added to your income; or your buying and selling looks like a business rather than a hobby, in which case the full profit is taxable and GST/HST may apply once you pass $30,000 in sales.';
+  'Often no. If you are a collector and the card sold for $1,000 or less, Canada’s personal-use property rules treat both what you paid and what you received as at least $1,000, so there is no gain to report. You could owe tax in two situations. The first is when a single card or set sells for more than $1,000 and for more than it cost you. Your gain is the sale price, minus the higher of $1,000 or what you paid, minus your selling costs, and half of that gain is added to your income. The second is when your buying and selling looks like a business rather than a hobby. Then the full profit is taxable, and GST/HST may apply once you pass $30,000 in sales.';
 
 const faqs: FaqItem[] = [
   {
     question: 'Do I have to pay tax when I sell sports cards in Canada?',
     answer:
-      'Often not. Cards you bought for your own enjoyment are "personal-use property", and the Income Tax Act treats both their cost and their sale price as being at least $1,000 each. A card sold for $1,000 or less therefore produces no reportable gain, no matter what you originally paid. You owe tax when a single card or set sells for more than $1,000, or when the CRA would consider your selling a business rather than a hobby.',
+      'Often not. Cards you bought for your own enjoyment are "personal-use property", and the Income Tax Act treats both their cost and their sale price as being at least $1,000 each. A card sold for $1,000 or less therefore produces no reportable gain, no matter what you originally paid. You may owe tax when a single card or set sells for more than $1,000 and for more than it cost you, or when the CRA would consider your selling a business rather than a hobby.',
   },
   {
     question: 'What is the $1,000 rule for selling collectibles in Canada?',
     answer:
-      'Section 46 of the Income Tax Act deems the cost of a personal-use item to be the greater of $1,000 and what you actually paid, and the sale price to be the greater of $1,000 and what you actually received. A $40 card sold for $900 is treated as a $1,000 item sold for $1,000 — no gain. The same card sold for $2,600 produces a $1,600 capital gain, of which half is added to your income. The floor applies per card and not per year, so ten $500 cards are ten sales under the floor — but a bundle, box or set sold as one lot counts as a single item, and so does a set sold off piece by piece to the same buyer. Fees directly tied to a sale come off the gain even if you are not a business.',
+      'Section 46 of the Income Tax Act deems the cost of a personal-use item to be the greater of $1,000 and what you actually paid, and the sale price to be the greater of $1,000 and what you actually received. A $40 card sold for $900 is treated as a $1,000 item sold for $1,000 — no gain. The same card sold for $2,600 produces a $1,600 capital gain, of which half is added to your income. If you paid more than $1,000, your real cost counts instead: a card bought for $1,500 and sold for $2,000 is a $500 gain, not $1,000. The floor applies per card and not per year, so ten $500 cards are ten sales under the floor — but a bundle, box or set sold as one lot counts as a single item, and so does a set sold off piece by piece to the same buyer. Fees directly tied to a sale come off the gain even if you are not a business.',
   },
   {
     question: 'When does the CRA treat card selling as a business instead of a hobby?',
@@ -133,8 +133,8 @@ const faqLd = faqPageLd(faqs);
       <li>
         <strong>A capital gain.</strong> You're still a collector, but a single card or set sold for more than
         $1,000. A capital gain is the profit on selling something you owned as an investment or a possession rather
-        than as stock you deal in. <strong>Half</strong> of the gain above the $1,000 floor gets added to your income
-        for the year.
+        than as stock you deal in. <strong>Half</strong> of that gain gets added to your income for the year. Your cost counts as
+        $1,000 or what you actually paid, whichever is higher.
       </li>
       <li>
         <strong>Business income.</strong> Your buying and selling has crossed from hobby into a business — whether or
@@ -159,9 +159,14 @@ const faqLd = faqPageLd(faqs);
       $900 is treated as a $1,000 item that sold for $1,000. No gain, nothing to report, nothing to file.
     </p>
     <p>
-      Push past the floor and only the amount above it counts. The same card sold for $2,600 is a $1,600 capital gain
+      Once a card sells for more than $1,000, the gain is the sale price minus your cost, and your cost is the higher
+      of $1,000 or what you actually paid. The same card sold for $2,600 is a $1,600 capital gain
       ($2,600 minus the deemed $1,000 cost). Half of that — $800 — is added to your income for the year and taxed at
       whatever rate applies to you. Not $800 of tax; $800 of extra income.
+    </p>
+    <p>
+      Paid more than $1,000? Use your real cost. A card you bought for $1,500 and sold for $2,000 is a $500 gain, so
+      $250 is added to your income. Sell that same card for $1,200 and there's no gain at all.
     </p>
     <p>
       <strong>And the costs of making that sale come off first — you don't need to be a business for this.</strong>
@@ -210,7 +215,7 @@ const faqLd = faqPageLd(faqs);
     <p>
       This is where the real money is, and there's no bright line to point at. The CRA asks whether your activity is
       an <em>adventure in the nature of trade</em> — plain English: does this look like someone running a small
-      business, even an informal one? Nobody factor settles it. The picture as a whole does, and these are the things
+      business, even an informal one? No one factor settles it. The picture as a whole does, and these are the things
       that go into it:
     </p>
     <ul role="list" class="list-disc space-y-3 pl-5">
