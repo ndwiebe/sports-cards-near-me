@@ -1,0 +1,300 @@
+---
+import Base from '../../layouts/Base.astro';
+import Byline from '../../components/Byline.astro';
+import { absoluteUrl, breadcrumbListLd, faqPageLd, ldJson } from '../../lib/seo';
+import type { FaqItem } from '../../lib/seo';
+
+const title = 'How to Spot a Fake Gretzky Rookie Card';
+const description =
+  'Check a 1979-80 O-Pee-Chee Gretzky rookie yourself: the print, the yellow dot, the back, the edges and the slab. Plus how to get one graded in Canada.';
+const pagePath = '/guides/how-to-spot-a-fake-gretzky-rookie-card/';
+const published = '2027-01-01';
+
+// Every claim below is credited to the page it came from, so each address is kept once here.
+const src = {
+  beckett:
+    'https://www.beckett.com/news/how-to-spot-a-fake-1979-80-o-pee-chee-wayne-gretzky-rookie-card-and-avoid-getting-burned/',
+  cgc: 'https://www.cgccards.com/news/article/11759/',
+  psaCard: 'https://www.psacard.com/cardfacts/hockey-cards/1979-o-pee-chee/wayne-gretzky-18/2583',
+  psaCollecting:
+    'https://www.psacard.com/articles/articleview/9434/psa-set-registry-collecting-great-one-records-rookies-rare-cards-wayne-gretzky',
+  psaCert: 'https://www.psacard.com/cert',
+  psaHolder: 'https://www.psacard.com/services/psasecurityabuyersguide',
+  psaCanada: 'https://www.psacard.com/en-CA/articles/articleview/15302/psa-canada-opens-its-doors-october-20',
+  avcGretzky: 'https://allvintagecards.com/guide-to-spotting-a-fake-gretzky-rookie/',
+  avcCompared: 'https://allvintagecards.com/wayne-gretzky-rookie-cards/',
+  avcCounterfeit: 'https://allvintagecards.com/detecting-counterfeit-vintage-cards/',
+  scDigest: 'https://sportscollectorsdigest.com/news/the-great-one-nhl-legend-wayne-gretzky-still-a-hobby-star',
+  scDailyCuts:
+    'https://www.sportscollectorsdaily.com/notes-hobby-shop-burglary-fleer-box-ipo-sellout-mj-rookie-record-espn-podcast-opc-worker-recalls-rough-cut-reasons/',
+  scDailyCase: 'https://www.sportscollectorsdaily.com/michigan-man-to-be-sentenced-in-card-fraud-scheme/',
+  ice: 'https://www.ice.gov/news/releases/michigan-man-sentenced-30-months-selling-counterfeit-sports-cards-following-hsi',
+  cardboard: 'https://www.cardboardconnection.com/how-to-spot-a-fake-wayne-gretzky-rookie-card',
+};
+const ext = { target: '_blank', rel: 'noopener', class: 'text-prizm' };
+
+const capsule =
+  'A real 1979-80 O-Pee-Chee Gretzky rookie has solid lettering, smooth black lines and a small yellow dot on his left shoulder. The back is in French and English. Start with the dot, then put the black lines and lettering under a loupe. Most fakes slip up on the printing. None of this replaces grading.';
+
+const backs: { label: string; opc: string; topps: string }[] = [
+  { label: 'Language on the back', opc: 'French and English', topps: 'English only' },
+  {
+    label: 'Fine print on the back',
+    opc: '© 1979 O-Pee-Chee, Printed in Canada',
+    topps: '© 1979 Topps Chewing Gum, Inc., Prtd. in U.S.A.',
+  },
+  { label: 'Colour of the back', opc: 'Lighter, cream', topps: 'Darker, greyish brown' },
+  { label: 'Edges', opc: 'Often rough', topps: 'Usually cleaner' },
+];
+
+// `linkText` is a phrase inside the answer, so the visible text and the FAQ schema stay identical.
+const faqs: (FaqItem & { linkText?: string; linkHref?: string })[] = [
+  {
+    question: 'Is my Gretzky rookie card real?',
+    answer:
+      'Check the yellow dot, then the black lines and lettering under a loupe, then the back. If it passes, get it graded. Passing isn’t proof.',
+  },
+  {
+    question: 'Do all real Gretzky rookies have the yellow dot?',
+    answer:
+      'All the O-Pee-Chees should. Experts disagree about the Topps, so don’t use the dot to judge that one.',
+  },
+  {
+    question: 'Does perfect centering mean it’s a fake?',
+    answer: 'No. It just means you should look harder at everything else.',
+  },
+  {
+    question: 'Can a fake Gretzky end up in a real slab?',
+    answer:
+      'It has been reported. All Vintage Cards says it has come across fakes that PSA had graded.',
+    linkText: 'All Vintage Cards',
+    linkHref: src.avcGretzky,
+  },
+  {
+    question: 'I think I bought a fake. Now what?',
+    answer: 'Start with what to do if you think your card is fake.',
+    linkText: 'what to do if you think your card is fake',
+    linkHref: '/guides/how-to-spot-fake-sports-cards/',
+  },
+];
+
+const breadcrumbLd = breadcrumbListLd([
+  { name: 'Home', url: absoluteUrl(Astro.site, '/') },
+  { name: 'Guides', url: absoluteUrl(Astro.site, '/guides/') },
+  { name: title, url: absoluteUrl(Astro.site, pagePath) },
+]);
+const articleLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published,
+  dateModified: published,
+  author: {
+    '@type': 'Person',
+    name: 'Nathan Wiebe',
+    jobTitle: 'Chartered Professional Accountant',
+    url: new URL('/about/', Astro.site).href,
+  },
+  publisher: { '@type': 'Organization', name: 'Sports Cards Near Me' },
+};
+const faqLd = faqPageLd(faqs);
+---
+<Base title={`${title} | Sports Cards Near Me`} description={description}>
+  <script type="application/ld+json" set:html={ldJson(breadcrumbLd)} />
+  <script type="application/ld+json" set:html={ldJson(articleLd)} />
+  <script type="application/ld+json" set:html={ldJson(faqLd)} />
+
+  <nav class="mt-6 text-sm text-muted">
+    <a href="/guides/" class="hover:text-paper">Guides</a> / {title}
+  </nav>
+  <h1 class="mt-3 text-5xl md:text-7xl">{title}</h1>
+  <div class="refractor-rule mt-4 w-28"></div>
+  <Byline published={published} modified={published} />
+  <p class="mt-4 max-w-prose text-paper/85" data-answer-capsule><strong>Short answer:</strong> {capsule}</p>
+
+  <div class="mt-10 max-w-prose space-y-6 text-paper/90">
+    <p>
+      It’s one of the most faked cards in the hobby. When investigators searched one Michigan seller’s home in 2021,
+      they seized <a href={src.scDailyCase} {...ext}>45 fake O-Pee-Chee Gretzky rookies</a>. From one house. He
+      got <a href={src.ice} {...ext}>30 months in prison</a> for selling counterfeit cards.
+    </p>
+    <p>
+      So if someone has a raw one and the price feels like a favour, slow down. Grab some good light and a
+      loupe. <a href={src.avcCounterfeit} {...ext}>5x to 10x</a> is enough.
+    </p>
+
+    <h2 class="text-3xl">Is It an O-Pee-Chee or a Topps?</h2>
+    <p>
+      Two companies made this card in 1979, and the fronts look almost the same. Flip it over. The back tells you which
+      one you have.
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-bord text-left text-muted">
+            <th class="py-2 pr-4 font-semibold"><span class="sr-only">What to check</span></th>
+            <th class="py-2 pr-4 font-semibold">O-Pee-Chee</th>
+            <th class="py-2 pr-4 font-semibold">Topps</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-bord">
+          {backs.map((row) => (
+            <tr>
+              <th scope="row" class="py-3 pr-4 text-left font-semibold">{row.label}</th>
+              <td class="py-3 pr-4">{row.opc}</td>
+              <td class="py-3 pr-4">{row.topps}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      If a seller says O-Pee-Chee and the back is English only, it isn’t one. It’s a Topps or a bad copy.
+    </p>
+    <p>
+      The O-Pee-Chee is the one to worry about. <a href={src.beckett} {...ext}>Beckett’s grader</a> had seen just one
+      fake Topps version in 21 years.
+    </p>
+
+    <h2 class="text-3xl">What Does the Yellow Dot on a Gretzky Rookie Mean?</h2>
+    <p>
+      It’s a tiny print flaw that real O-Pee-Chees have. Find the orange patch on his left shoulder, which is on the
+      right as you look at the card. The dot sits near the outside edge of that patch.
+    </p>
+    <p>No dot? Big red flag.</p>
+    <p>
+      A dot doesn’t clear the card, though. Beckett’s grader has seen a fake with a smaller one,
+      and <a href={src.scDigest} {...ext}>Sports Collectors Digest</a> says some newer copies include it. Everybody
+      knows about the dot now. That includes the people making the fakes.
+    </p>
+
+    <h2 class="text-3xl">What Should the Printing Look Like Under a Loupe?</h2>
+    <p>
+      Now grab the loupe. <a href={src.beckett} {...ext}>Most fakes</a> are a picture of a real card, printed again.
+      That turns solid ink into little dots.
+    </p>
+    <ul role="list" class="list-disc space-y-3 pl-5">
+      <li>
+        <strong>The name:</strong> “Wayne Gretzky” should be clean white letters with sharp edges. On a fake they can
+        look <a href={src.avcGretzky} {...ext}>fuzzy or stepped</a>.
+      </li>
+      <li>
+        <strong>The team name:</strong> “Edmonton Oilers” should be <a href={src.cgc} {...ext}>solid ink</a> too, not a
+        cluster of dots.
+      </li>
+      <li>
+        <strong>The black lines:</strong> The thin black border should be
+        smooth. <a href={src.cgc} {...ext}>CGC shows a fake</a> where it breaks up on the upper right edge.
+      </li>
+      <li>
+        <strong>The ice:</strong> Beckett says real ice shows fine blue dots. Red dots mixed in with the blue are a bad
+        sign.
+      </li>
+    </ul>
+    <p>If the lettering and the lines both fail, walk away. You don’t need the rest of this page.</p>
+
+    <h2 class="text-3xl">Are Rough Edges Normal on an O-Pee-Chee Gretzky?</h2>
+    <p>
+      Yes. O-Pee-Chee <a href={src.scDailyCuts} {...ext}>let its blades go dull</a>, and PSA calls rough
+      cuts <a href={src.psaCollecting} {...ext}>a hallmark</a> of its cards from that era.
+    </p>
+    <p>
+      Clean edges don’t prove it’s a fake. Some were cut earlier in the run, and some came
+      off <a href={src.cardboard} {...ext}>uncut sheets</a> later. Centering is the same story. PSA says these
+      are <a href={src.psaCard} {...ext}>often 60/40 or worse</a>. So a raw one that’s razor sharp and perfectly
+      centred has some explaining to do.
+    </p>
+    <p>
+      I sent my own BGS Gretzky to PSA to cross it over and it came back miscut. I lost money on that one.
+    </p>
+
+    <h2 class="text-3xl">Which Checks Can Fool You?</h2>
+    <ul role="list" class="list-disc space-y-3 pl-5">
+      <li>
+        <strong>Black light:</strong> The usual advice is that <a href={src.avcCounterfeit} {...ext}>a glowing card is a
+        fake</a>. But a real O-Pee-Chee Gretzky <a href={src.avcCompared} {...ext}>glows brighter than the Topps</a>.
+        You could talk yourself out of a real card.
+      </li>
+      <li>
+        <strong>Blue lines on the back:</strong> Some early O-Pee-Chees have faint
+        ones. <a href={src.scDigest} {...ext}>Some fakes</a> have them now too.
+      </li>
+      <li>
+        <strong>“It feels right”:</strong> Beckett says many fakes are too matte and the stock is off. That’s hard to
+        judge alone. Hold it beside a common from the same O-Pee-Chee set that you know is real.
+      </li>
+    </ul>
+
+    <h2 class="text-3xl">Can You Trust a Gretzky Rookie in a Slab?</h2>
+    <p>
+      More than a raw one, but check it. Look up the cert number on the grading company’s own site. Match the card, the
+      grade and the photo (if there is one).
+    </p>
+    <p>
+      A number that comes up isn’t proof. PSA warns that <a href={src.psaCert} {...ext}>forgers copy real cert
+      numbers</a>. Look at the case too. Cloudiness or <a href={src.psaHolder} {...ext}>hairline cracks along the
+      edges</a> can mean someone opened it.
+    </p>
+    <p>
+      Our guide to <a href="/guides/how-to-spot-fake-sports-cards/" class="text-prizm">spotting fake sports cards</a> has
+      more on slabs.
+    </p>
+
+    <h2 class="text-3xl">How Do You Get a Gretzky Rookie Graded in Canada?</h2>
+    <p>
+      You don’t have to ship it to the States. PSA takes cards <a href={src.psaCanada} {...ext}>by mail or in person in
+      Mississauga</a>, and says those submissions are duty free.
+      Here’s <a href="/guides/psa-grading-submissions-canada/" class="text-prizm">how PSA submissions work from
+      Canada</a>, and how <a href="/guides/card-grading-companies-canada/" class="text-prizm">the grading companies
+      compare</a>.
+    </p>
+    <p>
+      Buying a raw one? Ask the seller to make the sale depend on it passing grading. If they won’t, that tells you
+      something.
+    </p>
+    <p>
+      Beckett calls buying a raw one online a big gamble. You can’t judge gloss or stock from a photo. Buy it graded, or
+      go see it in person with a loupe. You can find <a href="/shows/" class="text-prizm">a card show</a> or{' '}
+      <a href="/" class="text-prizm">a card shop</a> near you.
+    </p>
+
+    <section class="mt-12">
+      <h2 class="text-2xl">Quick Answers</h2>
+      <dl class="mt-4 space-y-6">
+        {faqs.map((faq) => {
+          const at = faq.linkText === undefined ? -1 : faq.answer.indexOf(faq.linkText);
+          const external = faq.linkHref?.startsWith('https://') === true;
+          return (
+            <div>
+              <dt class="font-semibold">{faq.question}</dt>
+              <dd class="mt-1 max-w-prose text-muted">
+                {at < 0 ? (
+                  faq.answer
+                ) : (
+                  <Fragment>{faq.answer.slice(0, at)}<a href={faq.linkHref} {...(external ? ext : { class: 'text-prizm' })}>{faq.linkText}</a>{faq.answer.slice(at + faq.linkText!.length)}</Fragment>
+                )}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl">Sources</h2>
+      <p class="mt-4 text-sm text-muted">Checked December 24, 2026.</p>
+      <ul role="list" class="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
+        <li><a href={src.beckett} {...ext}>Beckett: how to spot a fake O-Pee-Chee Gretzky rookie</a></li>
+        <li><a href={src.cgc} {...ext}>CGC: counterfeit card alert</a></li>
+        <li><a href={src.psaCard} {...ext}>PSA: the 1979 O-Pee-Chee Gretzky</a> and <a href={src.psaCollecting} {...ext}>collecting Gretzky</a></li>
+        <li><a href={src.psaCert} {...ext}>PSA: cert lookup</a>, <a href={src.psaHolder} {...ext}>holder checks</a> and <a href={src.psaCanada} {...ext}>PSA Canada</a></li>
+        <li><a href={src.avcGretzky} {...ext}>All Vintage Cards: fake Gretzky guide</a>, <a href={src.avcCompared} {...ext}>Topps and O-Pee-Chee compared</a> and <a href={src.avcCounterfeit} {...ext}>counterfeit cards</a></li>
+        <li><a href={src.scDigest} {...ext}>Sports Collectors Digest: Gretzky as a hobby star</a></li>
+        <li><a href={src.scDailyCuts} {...ext}>Sports Collectors Daily: the rough cuts</a> and <a href={src.scDailyCase} {...ext}>the Michigan case</a></li>
+        <li><a href={src.cardboard} {...ext}>Cardboard Connection: edges and uncut sheets</a></li>
+        <li><a href={src.ice} {...ext}>U.S. Immigration and Customs Enforcement: the sentence</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

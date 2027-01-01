@@ -8,6 +8,11 @@ export interface GuideMeta {
 
 export const GUIDES: GuideMeta[] = [
   {
+    slug: 'how-to-spot-a-fake-gretzky-rookie-card',
+    title: 'How to Spot a Fake Gretzky Rookie Card',
+    dek: 'Check a 1979-80 O-Pee-Chee Gretzky yourself: the yellow dot, the printing, the back, the edges and the slab.',
+  },
+  {
     slug: 'best-card-shops-toronto',
     title: 'Best Card Shops in Toronto, Ontario: 13 Ranked on Real Review Data',
     dek: "Toronto's sports card shops ranked on Google ratings weighted for review volume, plus which ones buy cards.",
