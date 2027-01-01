@@ -1,0 +1,530 @@
+[
+  {
+    "sheet": "Stores",
+    "rowKey": "scuffed-cards-calgary",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.9 (74)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "scuffed-cards-calgary",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "",
+      "newValue": "Monday: 2:00\u2009\u2013\u20098:00\u202fPM; Tuesday: Closed; Wednesday: 2:00\u2009\u2013\u20098:00\u202fPM; Thursday: 2:00\u2009\u2013\u200910:00\u202fPM; Friday: 12:00\u2009\u2013\u200910:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u200910:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20097:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "holler-collectibles-camrose",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 10:00 AM \u2013 12:00 PM; Tuesday: 10:00 AM \u2013 12:00 PM; Wednesday: 10:00 AM \u2013 12:00 PM; Thursday: 10:00 AM \u2013 12:00 PM; Friday: 10:00 AM \u2013 12:00 PM; Saturday: Closed; Sunday: Closed",
+      "newValue": "Monday: 10:00\u202fAM\u2009\u2013\u200912:00\u202fPM; Tuesday: 10:00\u202fAM\u2009\u2013\u200912:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u200912:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u200912:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u200912:00\u202fPM; Saturday: Closed; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "cool-pool-cards-cold-lake",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: Closed; Tuesday: 10:00 AM \u2013 6:00 PM; Wednesday: 10:00 AM \u2013 6:00 PM; Thursday: 10:00 AM \u2013 6:00 PM; Friday: 10:00 AM \u2013 6:00 PM; Saturday: 10:00 AM \u2013 4:00 PM; Sunday: Closed",
+      "newValue": "Monday: Closed; Tuesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "jesse-johnston-edson-buy-sell-and-trade-edson",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.6 (100)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "jesse-johnston-edson-buy-sell-and-trade-edson",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "",
+      "newValue": "Monday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Tuesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-north-kn-cards-collectables-ltd-high-prairie",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 12:00 \u2013 7:00 PM; Tuesday: 12:00 \u2013 7:00 PM; Wednesday: 12:00 \u2013 7:00 PM; Thursday: 12:00 \u2013 7:00 PM; Friday: 12:00 \u2013 7:00 PM; Saturday: 12:00 \u2013 3:00 PM; Sunday: Closed",
+      "newValue": "Monday: 12:00\u2009\u2013\u20097:00\u202fPM; Tuesday: 12:00\u2009\u2013\u20097:00\u202fPM; Wednesday: 12:00\u2009\u2013\u20097:00\u202fPM; Thursday: 12:00\u2009\u2013\u20097:00\u202fPM; Friday: 12:00\u2009\u2013\u20097:00\u202fPM; Saturday: 12:00\u2009\u2013\u20093:00\u202fPM; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "amazing-wonders-emporium-lacombe",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.8 (52)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "amazing-wonders-emporium-lacombe",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "",
+      "newValue": "Monday: Closed; Tuesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "personalized-sportcards-lethbridge",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 8:00 AM \u2013 6:00 PM; Tuesday: 8:00 AM \u2013 6:00 PM; Wednesday: 8:00 AM \u2013 6:00 PM; Thursday: 8:00 AM \u2013 6:00 PM; Friday: 8:00 AM \u2013 6:00 PM; Saturday: 8:00 AM \u2013 6:00 PM; Sunday: 8:00 AM \u2013 6:00 PM",
+      "newValue": "Monday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Tuesday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Friday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Sunday: 8:00\u202fAM\u2009\u2013\u20096:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "collectible-card-caddy-okotoks",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 8:00 AM \u2013 4:00 PM; Tuesday: 8:00 AM \u2013 4:00 PM; Wednesday: 8:00 AM \u2013 4:00 PM; Thursday: 8:00 AM \u2013 4:00 PM; Friday: 8:00 AM \u2013 4:00 PM; Saturday: Closed; Sunday: Closed",
+      "newValue": "Monday: 8:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Tuesday: 8:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Wednesday: 8:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Thursday: 8:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Friday: 8:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Saturday: Closed; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hob-s-hobbies-strathmore",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.5 (98)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hob-s-hobbies-strathmore",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: Closed; Tuesday: 3:30 \u2013 9:00 PM; Wednesday: 3:30 \u2013 9:00 PM; Thursday: 3:30 \u2013 9:00 PM; Friday: 3:30 \u2013 9:00 PM; Saturday: 9:00 AM \u2013 5:00 PM; Sunday: 12:00 \u2013 5:00 PM",
+      "newValue": "Monday: Closed; Tuesday: 3:30\u2009\u2013\u20099:00\u202fPM; Wednesday: 3:30\u2009\u2013\u20099:00\u202fPM; Thursday: 3:30\u2009\u2013\u20099:00\u202fPM; Friday: 3:30\u2009\u2013\u20099:00\u202fPM; Saturday: 9:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: 12:00\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "canadian-collectors-club-abbotsford",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.6 (177)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "canadian-collectors-club-abbotsford",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: Closed; Tuesday: 12:00 \u2013 8:00 PM; Wednesday: 12:00 \u2013 8:00 PM; Thursday: 12:00 \u2013 8:00 PM; Friday: 12:00 \u2013 8:00 PM; Saturday: 10:00 AM \u2013 6:00 PM; Sunday: Closed",
+      "newValue": "Monday: Closed; Tuesday: 12:00\u2009\u2013\u20098:00\u202fPM; Wednesday: 12:00\u2009\u2013\u20098:00\u202fPM; Thursday: 12:00\u2009\u2013\u20098:00\u202fPM; Friday: 12:00\u2009\u2013\u20098:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "vaulted-icons-vancouver",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.9 (485)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "vaulted-icons-vancouver",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 11:00 AM \u2013 9:00 PM; Tuesday: 11:00 AM \u2013 6:00 PM; Wednesday: 11:00 AM \u2013 9:00 PM; Thursday: 11:00 AM \u2013 9:00 PM; Friday: 11:00 AM \u2013 9:00 PM; Saturday: 11:00 AM \u2013 7:00 PM; Sunday: 11:00 AM \u2013 7:00 PM",
+      "newValue": "Monday: 11:00\u202fAM\u2009\u2013\u20099:00\u202fPM; Tuesday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 11:00\u202fAM\u2009\u2013\u20099:00\u202fPM; Thursday: 11:00\u202fAM\u2009\u2013\u20099:00\u202fPM; Friday: 11:00\u202fAM\u2009\u2013\u20099:00\u202fPM; Saturday: 11:00\u202fAM\u2009\u2013\u20097:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20097:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "castle-vania-sports-cards-miramichi",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.5 (11)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "castle-vania-sports-cards-miramichi",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 10:00 AM \u2013 4:00 PM; Tuesday: 10:00 AM \u2013 4:00 PM; Wednesday: 10:00 AM \u2013 4:00 PM; Thursday: 10:00 AM \u2013 4:00 PM; Friday: 10:00 AM \u2013 4:00 PM; Saturday: 10:00 AM \u2013 4:00 PM; Sunday: Closed",
+      "newValue": "Monday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Tuesday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20094:00\u202fPM; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "moncton-sports-cards-moncton",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.7 (138)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "moncton-sports-cards-moncton",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 10:00 AM \u2013 6:00 PM; Tuesday: 10:00 AM \u2013 6:00 PM; Wednesday: 10:00 AM \u2013 6:00 PM; Thursday: 10:00 AM \u2013 6:00 PM; Friday: 10:00 AM \u2013 8:00 PM; Saturday: 10:00 AM \u2013 6:00 PM; Sunday: 12:00 \u2013 5:00 PM",
+      "newValue": "Monday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Tuesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Sunday: 12:00\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "sell-your-pokemon-cards-barrie",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 9:00 AM \u2013 6:00 PM; Tuesday: 9:00 AM \u2013 6:00 PM; Wednesday: 9:00 AM \u2013 6:00 PM; Thursday: 9:00 AM \u2013 6:00 PM; Friday: 9:00 AM \u2013 6:00 PM; Saturday: 9:00 AM \u2013 6:00 PM; Sunday: 9:00 AM \u2013 6:00 PM",
+      "newValue": "Monday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Tuesday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Friday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Sunday: 9:00\u202fAM\u2009\u2013\u20096:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "instant-replay-sportscards-cobourg",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "3.8 (102)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "instant-replay-sportscards-cobourg",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 9:00 AM \u2013 4:00 PM; Tuesday: Closed; Wednesday: Closed; Thursday: Closed; Friday: Closed; Saturday: Closed; Sunday: Closed",
+      "newValue": "Monday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Tuesday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Wednesday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Thursday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Friday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Sunday: 12:00\u2009\u2013\u20096:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "webber-s-balloons-cards-and-collectibles-dundas",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.6 (48)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "webber-s-balloons-cards-and-collectibles-dundas",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: Closed; Tuesday: 11:00 AM \u2013 6:00 PM; Wednesday: 11:00 AM \u2013 6:00 PM; Thursday: 11:00 AM \u2013 6:00 PM; Friday: 11:00 AM \u2013 6:00 PM; Saturday: 11:00 AM \u2013 6:00 PM; Sunday: Closed",
+      "newValue": "Monday: Closed; Tuesday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Friday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "rt-sports-cards-r-t-sport-cards-collectibles-dunnville",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.8 (167)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "rt-sports-cards-r-t-sport-cards-collectibles-dunnville",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 12:00 \u2013 8:00 PM; Tuesday: 12:00 \u2013 8:00 PM; Wednesday: 12:00 \u2013 8:00 PM; Thursday: 12:00 \u2013 8:00 PM; Friday: 12:00 \u2013 8:00 PM; Saturday: 10:00 AM \u2013 8:00 PM; Sunday: 12:00 \u2013 8:00 PM",
+      "newValue": "Monday: 12:00\u2009\u2013\u20098:00\u202fPM; Tuesday: 12:00\u2009\u2013\u20098:00\u202fPM; Wednesday: 12:00\u2009\u2013\u20098:00\u202fPM; Thursday: 12:00\u2009\u2013\u20098:00\u202fPM; Friday: 12:00\u2009\u2013\u20098:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Sunday: 12:00\u2009\u2013\u20098:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "scahub-marketplace-guelph",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 5:00 \u2013 8:00 PM; Tuesday: 5:00 \u2013 8:00 PM; Wednesday: 10:00 AM \u2013 8:00 PM; Thursday: 10:00 AM \u2013 8:00 PM; Friday: 10:00 AM \u2013 8:00 PM; Saturday: 10:00 AM \u2013 8:00 PM; Sunday: 10:00 AM \u2013 8:00 PM",
+      "newValue": "Monday: 5:00\u2009\u2013\u20098:00\u202fPM; Tuesday: 5:00\u2009\u2013\u20098:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Sunday: 10:00\u202fAM\u2009\u2013\u20098:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "player-x-kapuskasing",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 9:00 AM \u2013 12:00 PM, 1:00 \u2013 5:00 PM; Tuesday: 9:00 AM \u2013 12:00 PM, 1:00 \u2013 5:00 PM; Wednesday: 9:00 AM \u2013 12:00 PM, 1:00 \u2013 5:00 PM; Thursday: 9:00 AM \u2013 12:00 PM, 1:00 \u2013 5:00 PM; Friday: 9:00 AM \u2013 12:00 PM, 1:00 \u2013 5:00 PM; Saturday: Closed; Sunday: Closed",
+      "newValue": "Monday: 9:00\u202fAM\u2009\u2013\u200912:00\u202fPM, 1:00\u2009\u2013\u20095:00\u202fPM; Tuesday: 9:00\u202fAM\u2009\u2013\u200912:00\u202fPM, 1:00\u2009\u2013\u20095:00\u202fPM; Wednesday: 9:00\u202fAM\u2009\u2013\u200912:00\u202fPM, 1:00\u2009\u2013\u20095:00\u202fPM; Thursday: 9:00\u202fAM\u2009\u2013\u200912:00\u202fPM, 1:00\u2009\u2013\u20095:00\u202fPM; Friday: 9:00\u202fAM\u2009\u2013\u200912:00\u202fPM, 1:00\u2009\u2013\u20095:00\u202fPM; Saturday: Closed; Sunday: Closed"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-knight-in-canada-newmarket",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.8 (65)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-knight-in-canada-newmarket",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 1:00 \u2013 10:00 PM; Tuesday: 1:00 \u2013 10:00 PM; Wednesday: 1:00 \u2013 10:00 PM; Thursday: 1:00 \u2013 10:00 PM; Friday: 1:00 \u2013 10:00 PM; Saturday: 11:00 AM \u2013 10:00 PM; Sunday: 11:00 AM \u2013 9:00 PM",
+      "newValue": "Monday: 1:00\u2009\u2013\u200910:00\u202fPM; Tuesday: 1:00\u2009\u2013\u200910:00\u202fPM; Wednesday: 1:00\u2009\u2013\u200910:00\u202fPM; Thursday: 1:00\u2009\u2013\u200910:00\u202fPM; Friday: 1:00\u2009\u2013\u200910:00\u202fPM; Saturday: 11:00\u202fAM\u2009\u2013\u200910:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20099:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-saguenay-jonquiere-saguenay",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.5 (60)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-saguenay-jonquiere-saguenay",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 5:00 \u2013 9:00 PM; Tuesday: 5:00 \u2013 9:00 PM; Wednesday: 5:00 \u2013 9:00 PM; Thursday: 12:00 \u2013 9:00 PM; Friday: 12:00 \u2013 9:00 PM; Saturday: 11:00 AM \u2013 5:00 PM; Sunday: 11:00 AM \u2013 5:00 PM",
+      "newValue": "Monday: 5:00\u2009\u2013\u20099:00\u202fPM; Tuesday: 5:00\u2009\u2013\u20099:00\u202fPM; Wednesday: 5:00\u2009\u2013\u20099:00\u202fPM; Thursday: 12:00\u2009\u2013\u20099:00\u202fPM; Friday: 12:00\u2009\u2013\u20099:00\u202fPM; Saturday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "geekstuff-laval",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.7 (105)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "geekstuff-laval",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "",
+      "newValue": "Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "zone-collection-rive-sud-longueuil",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.7 (128)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "zone-collection-rive-sud-longueuil",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 11:00 AM \u2013 5:00 PM; Tuesday: 11:00 AM \u2013 5:00 PM; Wednesday: 11:00 AM \u2013 8:00 PM; Thursday: 11:00 AM \u2013 8:00 PM; Friday: 11:00 AM \u2013 8:00 PM; Saturday: 10:00 AM \u2013 5:00 PM; Sunday: 11:00 AM \u2013 5:00 PM",
+      "newValue": "Monday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Tuesday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Wednesday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Thursday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Friday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "tw-repentigny-repentigny",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.9 (451)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "tw-repentigny-repentigny",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: Closed; Tuesday: Closed; Wednesday: 11:00 AM \u2013 5:00 PM; Thursday: 11:00 AM \u2013 7:00 PM; Friday: 11:00 AM \u2013 8:00 PM; Saturday: 11:00 AM \u2013 5:00 PM; Sunday: 11:00 AM \u2013 5:00 PM",
+      "newValue": "Monday: Closed; Tuesday: Closed; Wednesday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Thursday: 11:00\u202fAM\u2009\u2013\u20097:00\u202fPM; Friday: 11:00\u202fAM\u2009\u2013\u20098:00\u202fPM; Saturday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: 11:00\u202fAM\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-champion-sainte-julie",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.8 (92)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "hobby-champion-sainte-julie",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "Monday: 10:30 AM \u2013 5:30 PM; Tuesday: 10:30 AM \u2013 5:30 PM; Wednesday: 10:30 AM \u2013 5:30 PM; Thursday: 10:30 AM \u2013 5:30 PM; Friday: 10:30 AM \u2013 8:00 PM; Saturday: 10:30 AM \u2013 5:30 PM; Sunday: 10:30 AM \u2013 5:30 PM",
+      "newValue": "Monday: Closed; Tuesday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 12:00\u2009\u2013\u20096:00\u202fPM; Friday: 11:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Saturday: 10:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: 10:00\u202fAM\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "jeuxjubes-sainte-therese",
+    "op": {
+      "kind": "update",
+      "column": "Rating",
+      "oldValue": "",
+      "newValue": "4.7 (547)"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has a different rating and/or review count than the sheet."
+  },
+  {
+    "sheet": "Stores",
+    "rowKey": "jeuxjubes-sainte-therese",
+    "op": {
+      "kind": "update",
+      "column": "Hours",
+      "oldValue": "",
+      "newValue": "Monday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Tuesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Wednesday: 10:00\u202fAM\u2009\u2013\u20096:00\u202fPM; Thursday: 10:00\u202fAM\u2009\u2013\u20099:00\u202fPM; Friday: 10:00\u202fAM\u2009\u2013\u20099:00\u202fPM; Saturday: 9:00\u202fAM\u2009\u2013\u20095:00\u202fPM; Sunday: 10:00\u202fAM\u2009\u2013\u20095:00\u202fPM"
+    },
+    "source": "refresh-ratings.py",
+    "reason": "Google Places has updated hours for this shop."
+  }
+]
